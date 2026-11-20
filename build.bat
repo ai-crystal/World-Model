@@ -34,8 +34,8 @@ goto end
 
 :figures
 for %%B in (intro foundations latent video jepa spatial) do (
-  if exist "books\%%B\code" (
-    for /d %%D in (books\%%B\code\ch*) do (
+  if exist "books\code\%%B" (
+    for /d %%D in (books\code\%%B\ch*) do (
       for %%F in ("%%D\fig_*.py") do (
         echo [*] figures: %%F
         "%PYEXE%" "%%F"

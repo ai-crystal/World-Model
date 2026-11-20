@@ -1,0 +1,45 @@
+{
+  "series": "世界模型技术",
+  "series_slug": "world-models",
+  "order": 6,
+  "title": "世界模型技术·空间册",
+  "cover_title": "世界模型技术",
+  "volume": "06",
+  "volume_name": "空间册",
+  "subtitle": "三维、具身与机器人",
+  "author": "Dr. Dezeming",
+  "edition": "2026 年 · 第一版",
+  "pdf": "wm-spatial.pdf",
+  "accent": "#A16207",
+  "accent2": "#1D4E6F",
+  "art": "logo14.png",
+  "art_pos": "48% 50%",
+  "art_back": "logo9.png",
+  "tag_line": "从看见，到在空间里行动。",
+  "back_title": "语言模型读完了互联网，<br>却仍然不知道桌子有多高",
+  "back_lead": "空间智能要解决的是三维里的理解、生成与行动：从图像重建场景，从文字生成可编辑的世界，让机器人在动手之前先推演后果。这一册从三维表示讲到 VLA 与自动驾驶，最后回到数据与评测这些不体面但决定成败的问题。",
+  "back_items": [
+    [
+      "第 1 章",
+      "Fei-Fei Li 的空间智能"
+    ],
+    [
+      "第 2 章",
+      "五类三维表示"
+    ],
+    [
+      "第 4 章",
+      "可编辑的世界生成"
+    ],
+    [
+      "第 6 章",
+      "RT-2、OpenVLA 与 π0"
+    ],
+    [
+      "第 9 章",
+      "数据、仿真与评测"
+    ]
+  ],
+  "back_quote": "智能不只需要语言，还需要在空间里把一件事做成。",
+  "cover_accent": "#E4B763"
+}

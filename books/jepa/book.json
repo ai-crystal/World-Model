@@ -1,0 +1,45 @@
+{
+  "series": "世界模型技术",
+  "series_slug": "world-models",
+  "order": 5,
+  "title": "世界模型技术·表征册",
+  "cover_title": "世界模型技术",
+  "volume": "05",
+  "volume_name": "表征册",
+  "subtitle": "JEPA 与自监督世界模型",
+  "author": "Dr. Dezeming",
+  "edition": "2026 年 · 第一版",
+  "pdf": "wm-jepa.pdf",
+  "accent": "#3730A3",
+  "accent2": "#B45309",
+  "art": "logo6.png",
+  "art_pos": "52% 48%",
+  "art_back": "logo3.png",
+  "tag_line": "不重建，只预测表征。",
+  "back_title": "如果预测的目标不是像素，<br>而是它在你脑中的那层表征",
+  "back_lead": "JEPA 把预测搬到表征空间：编码器看一段视频，预测器猜另一段视频的嵌入。它绕开了像素级重建的浪费，但必须回答一个新问题，怎么防止两个编码器一起塌缩到一个常数。这一册讲清这条路线的主张、实现与争议。",
+  "back_items": [
+    [
+      "第 1 章",
+      "LeCun 的三笔账"
+    ],
+    [
+      "第 3 章",
+      "塌缩的四种成因"
+    ],
+    [
+      "第 4 章",
+      "I-JEPA 的四块目标"
+    ],
+    [
+      "第 5 章",
+      "V-JEPA 2 与动作条件"
+    ],
+    [
+      "第 9 章",
+      "柏拉图式的同一张地图"
+    ]
+  ],
+  "back_quote": "预测什么，决定了一个模型最终学到什么。",
+  "cover_accent": "#A7AEF7"
+}

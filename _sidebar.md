@@ -1,0 +1,109 @@
+- [开始阅读](books/intro/chapters/ch01.md)
+- [系列首页](README.md)
+
+- **01　入门册**
+  - *第一篇  从预测到想象*
+    - [第 1 章 一个杯子会不会掉下去](books/intro/chapters/ch01.md)
+    - [第 2 章 预测器、模拟器与想象器](books/intro/chapters/ch02.md)
+    - [第 3 章 六十年的三条线索](books/intro/chapters/ch03.md)
+  - *第二篇  五条技术路线*
+    - [第 4 章 在潜空间里做梦](books/intro/chapters/ch04.md)
+    - [第 5 章 用视频生成一个世界](books/intro/chapters/ch05.md)
+    - [第 6 章 只在表征里预测](books/intro/chapters/ch06.md)
+    - [第 7 章 三维与空间智能](books/intro/chapters/ch07.md)
+  - *第三篇  能力、边界与入口*
+    - [第 8 章 世界模型能做什么](books/intro/chapters/ch08.md)
+    - [第 9 章 它现在还不会什么](books/intro/chapters/ch09.md)
+    - [第 10 章 从哪里开始动手](books/intro/chapters/ch10.md)
+  - [术语中英对照](books/intro/appendix/glossary.md)
+  - [论文时间线](books/intro/appendix/timeline.md)
+  - [参考文献](books/intro/appendix/refs.md)
+
+- **02　基础册**
+  - *第一篇  从观测到状态*
+    - [第 1 章 状态、观测与马尔可夫性](books/foundations/chapters/ch01.md)
+    - [第 2 章 预测就是概率](books/foundations/chapters/ch02.md)
+    - [第 3 章 潜变量与变分推断](books/foundations/chapters/ch03.md)
+  - *第二篇  序列与生成*
+    - [第 4 章 序列建模的三条路线](books/foundations/chapters/ch04.md)
+    - [第 5 章 自回归、对抗与变分](books/foundations/chapters/ch05.md)
+    - [第 6 章 扩散与流匹配](books/foundations/chapters/ch06.md)
+  - *第三篇  表征与决策*
+    - [第 7 章 表征学习 从对比到蒸馏](books/foundations/chapters/ch07.md)
+    - [第 8 章 动力学模型的三副面孔](books/foundations/chapters/ch08.md)
+    - [第 9 章 在模型里规划](books/foundations/chapters/ch09.md)
+    - [第 10 章 怎么判断一个世界模型好不好](books/foundations/chapters/ch10.md)
+  - [术语中英对照](books/foundations/appendix/glossary.md)
+  - [论文时间线](books/foundations/appendix/timeline.md)
+  - [参考文献](books/foundations/appendix/refs.md)
+
+- **03　潜在册**
+  - *第一篇  从像素到潜状态*
+    - [第 1 章 2018 年的那次完整演示](books/latent/chapters/ch01.md)
+    - [第 2 章 在潜空间里规划](books/latent/chapters/ch02.md)
+    - [第 3 章 把梯度穿过想象](books/latent/chapters/ch03.md)
+  - *第二篇  稳定与规模*
+    - [第 4 章 把潜状态切成格子](books/latent/chapters/ch04.md)
+    - [第 5 章 一套超参数打天下](books/latent/chapters/ch05.md)
+    - [第 6 章 不重建也能学](books/latent/chapters/ch06.md)
+    - [第 7 章 两小时的数据够不够](books/latent/chapters/ch07.md)
+  - *第三篇  连续控制与新边界*
+    - [第 8 章 把规划写进损失](books/latent/chapters/ch08.md)
+    - [第 9 章 把画面切成词元](books/latent/chapters/ch09.md)
+    - [第 10 章 模型会在哪里骗你](books/latent/chapters/ch10.md)
+  - [术语中英对照](books/latent/appendix/glossary.md)
+  - [论文时间线](books/latent/appendix/timeline.md)
+  - [参考文献](books/latent/appendix/refs.md)
+
+- **04　视频册**
+  - *第一篇  底座*
+    - [第 1 章 视频生成的四块积木](books/video/chapters/ch01.md)
+    - [第 2 章 从视频预测到世界模拟器](books/video/chapters/ch02.md)
+  - *第二篇  可控与交互*
+    - [第 3 章 交互式世界模型的三代变化](books/video/chapters/ch03.md)
+    - [第 4 章 实时神经游戏引擎](books/video/chapters/ch04.md)
+    - [第 5 章 动作条件与驾驶世界模型](books/video/chapters/ch05.md)
+    - [第 6 章 三维一致性从哪里来](books/video/chapters/ch06.md)
+  - *第三篇  数据、评测与代价*
+    - [第 7 章 合成数据与物理 AI 工厂](books/video/chapters/ch07.md)
+    - [第 8 章 怎么评测一个生成的世界](books/video/chapters/ch08.md)
+    - [第 9 章 成本 实时与工程](books/video/chapters/ch09.md)
+    - [第 10 章 像世界不等于懂世界](books/video/chapters/ch10.md)
+  - [术语中英对照](books/video/appendix/glossary.md)
+  - [论文时间线](books/video/appendix/timeline.md)
+  - [参考文献](books/video/appendix/refs.md)
+
+- **05　表征册**
+  - *第一篇  为什么不在像素上预测*
+    - [第 1 章 预测像素的三笔账](books/jepa/chapters/ch01.md)
+    - [第 2 章 联合嵌入与能量](books/jepa/chapters/ch02.md)
+    - [第 3 章 塌缩](books/jepa/chapters/ch03.md)
+  - *第二篇  三条实现路线*
+    - [第 4 章 I-JEPA 在图像里预测](books/jepa/chapters/ch04.md)
+    - [第 5 章 V-JEPA 与 V-JEPA 2](books/jepa/chapters/ch05.md)
+    - [第 6 章 训练配方里的三个旋钮](books/jepa/chapters/ch06.md)
+  - *第三篇  走向行动与争论*
+    - [第 7 章 从表征到行动](books/jepa/chapters/ch07.md)
+    - [第 8 章 与生成式路线之争](books/jepa/chapters/ch08.md)
+    - [第 9 章 同一张地图与它的边界](books/jepa/chapters/ch09.md)
+  - [术语中英对照](books/jepa/appendix/glossary.md)
+  - [论文时间线](books/jepa/appendix/timeline.md)
+  - [参考文献](books/jepa/appendix/refs.md)
+
+- **06　空间册**
+  - *第一篇  三维*
+    - [第 1 章 空间智能是什么](books/spatial/chapters/ch01.md)
+    - [第 2 章 三维表示的谱系](books/spatial/chapters/ch02.md)
+    - [第 3 章 从图像到三维](books/spatial/chapters/ch03.md)
+    - [第 4 章 生成一个可编辑的世界](books/spatial/chapters/ch04.md)
+  - *第二篇  具身*
+    - [第 5 章 空间推理与视觉语言模型](books/spatial/chapters/ch05.md)
+    - [第 6 章 视觉语言动作模型](books/spatial/chapters/ch06.md)
+    - [第 7 章 机器人世界模型](books/spatial/chapters/ch07.md)
+  - *第三篇  系统与边界*
+    - [第 8 章 自动驾驶里的世界模型](books/spatial/chapters/ch08.md)
+    - [第 9 章 数据、仿真与评测](books/spatial/chapters/ch09.md)
+    - [第 10 章 通向通用具身智能](books/spatial/chapters/ch10.md)
+  - [术语中英对照](books/spatial/appendix/glossary.md)
+  - [论文时间线](books/spatial/appendix/timeline.md)
+  - [参考文献](books/spatial/appendix/refs.md)

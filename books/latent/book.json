@@ -1,0 +1,45 @@
+{
+  "series": "世界模型技术",
+  "series_slug": "world-models",
+  "order": 3,
+  "title": "世界模型技术·潜在册",
+  "cover_title": "世界模型技术",
+  "volume": "03",
+  "volume_name": "潜在册",
+  "subtitle": "在想象中训练与规划",
+  "author": "Dr. Dezeming",
+  "edition": "2026 年 · 第一版",
+  "pdf": "wm-latent.pdf",
+  "accent": "#0F766E",
+  "accent2": "#B45309",
+  "art": "logo1.png",
+  "art_pos": "50% 50%",
+  "art_back": "logo5.png",
+  "tag_line": "在想象里练，在真实里考。",
+  "back_title": "如果训练可以发生在想象里，<br>样本就不再是最贵的东西",
+  "back_lead": "从 World Models 到 DreamerV3，这条路线把「预测」压缩成一个几十维的潜状态，再在潜状态里推演上千步来训练策略。它解决的是样本效率，代价是模型偏差。这一册逐篇拆开这些工作，包括它们在哪里失效。",
+  "back_items": [
+    [
+      "第 1 章",
+      "V-M-C 三段式"
+    ],
+    [
+      "第 3 章",
+      "想象梯度与 λ 回报"
+    ],
+    [
+      "第 5 章",
+      "DreamerV3 的鲁棒化技巧"
+    ],
+    [
+      "第 6 章",
+      "MuZero 的三大函数"
+    ],
+    [
+      "第 10 章",
+      "模型偏差与长时漂移"
+    ]
+  ],
+  "back_quote": "世界模型的价值不在预测得准，而在预测错了以后还能继续用。",
+  "cover_accent": "#6FD3C0"
+}

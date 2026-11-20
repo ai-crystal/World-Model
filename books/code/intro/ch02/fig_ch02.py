@@ -1,0 +1,92 @@
+# -*- coding: utf-8 -*-
+"""第 2 章插图：观察与干预；三种角色的输入输出。"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from figstyle import *   # noqa
+
+
+def fig01():
+    fig, ax = canvas(6.8, 2.9)
+
+    label(ax, 0.245, 0.93, "只观察数据里的相关", fs=9.6, color=MUTED)
+    ax.add_patch(Rectangle((0.02, 0.10), 0.44, 0.74, facecolor="#F8FAFC",
+                           edgecolor="#E2E8F0", lw=0.8, zorder=0))
+    ax.add_patch(Ellipse((0.10, 0.62), 0.10, 0.16, facecolor="white", edgecolor=INK, lw=1.1, zorder=3))
+    label(ax, 0.10, 0.62, "手", fs=9)
+    ax.add_patch(Ellipse((0.38, 0.62), 0.10, 0.16, facecolor="white", edgecolor=INK, lw=1.1, zorder=3))
+    label(ax, 0.38, 0.62, "杯子", fs=9)
+    ax.add_patch(Ellipse((0.24, 0.28), 0.12, 0.16, facecolor="white", edgecolor=FAINT, lw=1.0,
+                         ls="--", zorder=3))
+    label(ax, 0.24, 0.28, "背景", fs=8.6, color=MUTED)
+    arrow(ax, (0.152, 0.62), (0.322, 0.62), color=MUTED, lw=1.2)
+    label(ax, 0.24, 0.70, "总是同时出现", fs=8, color=MUTED)
+    arrow(ax, (0.20, 0.365), (0.148, 0.545), color=FAINT, lw=0.9, ls="--")
+    arrow(ax, (0.28, 0.365), (0.352, 0.545), color=FAINT, lw=0.9, ls="--")
+    label(ax, 0.245, 0.145, "换个动作，关系就失效", fs=7.8, color=FAINT)
+
+    label(ax, 0.745, 0.93, "把动作显式建模", fs=9.6, color=ACCENT)
+    ax.add_patch(Rectangle((0.52, 0.10), 0.44, 0.74, facecolor="#FDF8F3",
+                           edgecolor="#EBDFCF", lw=0.8, zorder=0))
+    box(ax, 0.540, 0.545, 0.110, 0.15, r"动作 $\mathbf{a}_t$", fc="white", ec=ACCENT, fs=8.6)
+    ax.add_patch(Ellipse((0.895, 0.62), 0.10, 0.16, facecolor="white", edgecolor=INK, lw=1.1, zorder=3))
+    label(ax, 0.895, 0.62, "杯子", fs=9)
+    ax.add_patch(Ellipse((0.740, 0.62), 0.10, 0.16, facecolor="white", edgecolor=PURPLE, lw=1.1, zorder=3))
+    label(ax, 0.740, 0.62, "状态", fs=9)
+    arrow(ax, (0.652, 0.62), (0.688, 0.62), color=ACCENT, lw=1.3)
+    arrow(ax, (0.792, 0.62), (0.843, 0.62), color=INK, lw=1.3)
+    ax.add_patch(Ellipse((0.740, 0.28), 0.12, 0.16, facecolor="white", edgecolor=FAINT, lw=1.0,
+                         ls="--", zorder=3))
+    label(ax, 0.740, 0.28, "背景", fs=8.6, color=MUTED)
+    arrow(ax, (0.740, 0.365), (0.740, 0.537), color=FAINT, lw=0.9, ls="--")
+    label(ax, 0.745, 0.145, "改动作，问结果会怎样", fs=7.8, color=ACCENT)
+
+    label(ax, 0.5, 0.015, "虚线表示与决策无关、但会污染相关性的因素", fs=7.6, color=FAINT)
+    save(fig, "02", "fig02-01")
+
+
+def fig02():
+    fig, ax = canvas(6.9, 4.2)
+    rows = [
+        (0.855, "预测器", "只接观测，预测一步", BLUE),
+        (0.560, "模拟器", "接观测与动作，可滚动", ACCENT),
+        (0.245, "想象器", "再加奖励与策略", PURPLE),
+    ]
+    for y, t, s, c in rows:
+        label(ax, 0.030, y + 0.045, t, fs=9.8, color=c, weight="bold", ha="left")
+        label(ax, 0.030, y - 0.058, s, fs=7.2, color=MUTED, ha="left")
+
+    y = 0.855
+    box(ax, 0.318, y - 0.052, 0.115, 0.104, r"$\mathbf{o}_t$", fc="white", ec=BLUE, fs=9)
+    box(ax, 0.505, y - 0.052, 0.155, 0.104, "预测网络", fc="white", ec=BLUE, fs=8.6)
+    box(ax, 0.742, y - 0.052, 0.125, 0.104, r"$\hat{\mathbf{o}}_{t+1}$", fc="white", ec=BLUE, fs=9)
+    arrow(ax, (0.434, y), (0.501, y), color=BLUE, lw=1.1)
+    arrow(ax, (0.661, y), (0.738, y), color=BLUE, lw=1.1)
+    
+    y = 0.560
+    box(ax, 0.318, y - 0.052, 0.115, 0.104, r"$\mathbf{o}_t$", fc="white", ec=ACCENT, fs=9)
+    box(ax, 0.505, y - 0.052, 0.155, 0.104, "转移模型", fc="white", ec=ACCENT, fs=8.6)
+    box(ax, 0.742, y - 0.052, 0.125, 0.104, r"$\hat{\mathbf{o}}_{t+1}$", fc="white", ec=ACCENT, fs=9)
+    arrow(ax, (0.434, y), (0.501, y), color=ACCENT, lw=1.1)
+    arrow(ax, (0.661, y), (0.738, y), color=ACCENT, lw=1.1)
+    arrow(ax, (0.582, 0.430), (0.582, 0.505), color=ACCENT, lw=1.1)
+    label(ax, 0.594, 0.462, r"$\mathbf{a}_t$", fs=9, color=ACCENT, ha="left")
+        
+    y = 0.245
+    box(ax, 0.318, y - 0.052, 0.100, 0.104, r"$\mathbf{o}_t$", fc="white", ec=PURPLE, fs=9)
+    box(ax, 0.455, y - 0.052, 0.145, 0.104, "世界模型", fc="white", ec=PURPLE, fs=8.6)
+    box(ax, 0.638, y - 0.052, 0.105, 0.104, "策略", fc="#F5F3FF", ec=PURPLE, fs=8.6)
+    box(ax, 0.780, y - 0.052, 0.080, 0.104, "回报", fc="white", ec=PURPLE, fs=8.6)
+    arrow(ax, (0.419, y), (0.451, y), color=PURPLE, lw=1.1)
+    arrow(ax, (0.601, y), (0.634, y), color=PURPLE, lw=1.1)
+    arrow(ax, (0.744, y), (0.776, y), color=PURPLE, lw=1.1)
+    arrow(ax, (0.527, 0.120), (0.527, 0.190), color=PURPLE, lw=1.1)
+    label(ax, 0.539, 0.150, r"$\mathbf{a}_t$", fs=9, color=PURPLE, ha="left")
+        
+    save(fig, "02", "fig02-02")
+
+
+if __name__ == "__main__":
+    fig01()
+    fig02()

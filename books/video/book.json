@@ -1,0 +1,45 @@
+{
+  "series": "世界模型技术",
+  "series_slug": "world-models",
+  "order": 4,
+  "title": "世界模型技术·视频册",
+  "cover_title": "世界模型技术",
+  "volume": "04",
+  "volume_name": "视频册",
+  "subtitle": "生成一个可交互的世界",
+  "author": "Dr. Dezeming",
+  "edition": "2026 年 · 第一版",
+  "pdf": "wm-video.pdf",
+  "accent": "#BE185D",
+  "accent2": "#B45309",
+  "art": "logo4.png",
+  "art_pos": "50% 52%",
+  "art_back": "logo1.png",
+  "tag_line": "按下按键，世界往哪里走。",
+  "back_title": "一段视频可以很真，<br>但它是不是一个能被操控的世界",
+  "back_lead": "Sora 让「视频生成即世界模拟」成了公共话题，Genie 把可交互的世界生成推到实时，Cosmos 想把它变成数据工厂。这一册讲清视频世界模型的底座、动作条件、三维一致性与评测，也讲清它们现在做不到什么。",
+  "back_items": [
+    [
+      "第 1 章",
+      "VAE、DiT、扩散与时空注意力"
+    ],
+    [
+      "第 3 章",
+      "Genie 的三代变化"
+    ],
+    [
+      "第 4 章",
+      "GameNGen 与 DIAMOND"
+    ],
+    [
+      "第 6 章",
+      "相机控制与记忆"
+    ],
+    [
+      "第 10 章",
+      "像世界不等于懂世界"
+    ]
+  ],
+  "back_quote": "观众看的是画面，模型学的是因果；这两件事经常被混为一谈。",
+  "cover_accent": "#F3A6C1"
+}

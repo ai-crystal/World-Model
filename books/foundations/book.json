@@ -1,0 +1,45 @@
+{
+  "series": "世界模型技术",
+  "series_slug": "world-models",
+  "order": 2,
+  "title": "世界模型技术·基础册",
+  "cover_title": "世界模型技术",
+  "volume": "02",
+  "volume_name": "基础册",
+  "subtitle": "概率、表示与生成",
+  "author": "Dr. Dezeming",
+  "edition": "2026 年 · 第一版",
+  "pdf": "wm-foundations.pdf",
+  "accent": "#6D28D9",
+  "accent2": "#B45309",
+  "art": "logo3.png",
+  "art_pos": "46% 50%",
+  "art_back": "logo6.png",
+  "tag_line": "所有公式都从定义推起。",
+  "back_title": "预测的本质是概率，<br>生成的本质是搬动概率质量",
+  "back_lead": "世界模型的每一块零件，都能在概率论、序列建模与生成模型里找到出处。这一册把 ELBO、注意力、扩散、对比学习、马尔可夫决策过程这些工具从头推一遍，推到能读懂后面几册的公式为止。",
+  "back_items": [
+    [
+      "第 2 章",
+      "从最小二乘到最大似然"
+    ],
+    [
+      "第 3 章",
+      "ELBO 与重参数化"
+    ],
+    [
+      "第 6 章",
+      "扩散与流匹配"
+    ],
+    [
+      "第 8 章",
+      "确定性、随机与离散潜变量"
+    ],
+    [
+      "第 9 章",
+      "MPC、CEM 与 MCTS"
+    ]
+  ],
+  "back_quote": "一个模型能预测什么，取决于它的状态里装了什么。",
+  "cover_accent": "#C0ACF5"
+}

@@ -143,5 +143,5 @@ a.cite{ color:var(--accent2); font-family:"Microsoft YaHei",sans-serif; font-siz
 
 /* ---------------- 后记 ---------------- */
 .afterword{ page-break-before:always; }
-.afterword p:nth-last-of-type(-n+2){ text-indent:0; text-align:right;
+.afterword p.sig{ text-indent:0; text-align:right; margin-top:6mm;
   font-family:"Microsoft YaHei",sans-serif; font-size:9.8pt; color:var(--muted); line-height:1.9; }

@@ -16,14 +16,14 @@
 
 | 册 | 内容 | 章 | 页数 | 在线阅读 | PDF |
 |---|---|---|---|---|---|
-| **入门册** | 什么是世界模型 · 三种角色 · 六十年三条线索 · 五条路线全景 · 能力与边界 | 10 | 72 | [阅读](books/intro/chapters/ch01.md) | <a href="output/wm-intro.pdf" target="_blank" rel="noopener">下载</a> |
+| **入门册** | 什么是世界模型 · 三种角色 · 六十年三条线索 · 五条路线全景 · 能力与边界 | 10 | 73 | [阅读](books/intro/chapters/ch01.md) | <a href="output/wm-intro.pdf" target="_blank" rel="noopener">下载</a> |
 | **基础册** | 状态与马尔可夫性 · 概率预测 · ELBO · 序列建模 · 扩散与流匹配 · 表征学习 · 动力学 · 规划 · 评测 | 10 | 88 | [阅读](books/foundations/chapters/ch01.md) | <a href="output/wm-foundations.pdf" target="_blank" rel="noopener">下载</a> |
 | **潜在册** | World Models · PlaNet · Dreamer 三代 · MuZero · EfficientZero · TD-MPC · Transformer 世界模型 · 模型偏差 | 10 | 83 | [阅读](books/latent/chapters/ch01.md) | <a href="output/wm-latent.pdf" target="_blank" rel="noopener">下载</a> |
 | **视频册** | 视频生成底座 · Sora · Genie 三代 · 神经游戏引擎 · 驾驶世界模型 · 三维一致性 · Cosmos · 评测 | 10 | 80 | [阅读](books/video/chapters/ch01.md) | <a href="output/wm-video.pdf" target="_blank" rel="noopener">下载</a> |
-| **表征册** | 预测像素的代价 · 联合嵌入 · 塌缩 · I-JEPA · V-JEPA 2 · 训练配方 · 从表征到行动 · 柏拉图表征 | 9 | 71 | [阅读](books/jepa/chapters/ch01.md) | <a href="output/wm-jepa.pdf" target="_blank" rel="noopener">下载</a> |
+| **表征册** | 预测像素的代价 · 联合嵌入 · 塌缩 · I-JEPA · V-JEPA 2 · 训练配方 · 从表征到行动 · 柏拉图表征 | 9 | 72 | [阅读](books/jepa/chapters/ch01.md) | <a href="output/wm-jepa.pdf" target="_blank" rel="noopener">下载</a> |
 | **空间册** | 空间智能 · 三维表示 · 前馈重建 · 可编辑世界 · 空间推理 · VLA · 机器人世界模型 · 自动驾驶 · 评测 | 10 | 82 | [阅读](books/spatial/chapters/ch01.md) | <a href="output/wm-spatial.pdf" target="_blank" rel="noopener">下载</a> |
 
-共 476 页。PDF 每册都在 4 MB 左右。
+共 478 页。PDF 每册都在 4 MB 左右。
 
 ## 怎么读
 

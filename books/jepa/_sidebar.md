@@ -18,4 +18,4 @@
   - [参考文献](/books/jepa/appendix/refs.md)
   - [论文时间线](/books/jepa/appendix/timeline.md)
 
-- <a href="/output/wm-jepa.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v5-jepa.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

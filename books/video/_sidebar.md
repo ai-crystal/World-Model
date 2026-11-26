@@ -19,4 +19,4 @@
   - [参考文献](/books/video/appendix/refs.md)
   - [论文时间线](/books/video/appendix/timeline.md)
 
-- <a href="/output/wm-video.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v4-video.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

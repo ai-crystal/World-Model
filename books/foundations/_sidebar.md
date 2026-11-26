@@ -19,4 +19,4 @@
   - [参考文献](/books/foundations/appendix/refs.md)
   - [论文时间线](/books/foundations/appendix/timeline.md)
 
-- <a href="/output/wm-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v2-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

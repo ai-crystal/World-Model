@@ -19,4 +19,4 @@
   - [参考文献](/books/spatial/appendix/refs.md)
   - [论文时间线](/books/spatial/appendix/timeline.md)
 
-- <a href="/output/wm-spatial.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>
+- <a href="/output/v6-spatial.pdf" target="_blank" rel="noopener" data-router-ignore>下载 PDF</a>

@@ -93,10 +93,108 @@ def fig03():
         label(ax, 0.725, y, upd, fs=8.4, color=INK, ha="left")
 
     frame_note(ax, "三段各自独立训练　没有联合优化　真实环境只在上两行出现", y=0.03)
+    save(fig, "01", "fig01-05")
+
+
+def fig04():
+    """混合密度头：五个分量加权成一条多峰密度。"""
+    import numpy as np
+    fig, ax = new(6.9, 3.2)
+    ax.set_xlim(-4.2, 4.2); ax.set_ylim(0, 0.52)
+    clean(ax, grid=False, spines=())
+
+    comps = [(0.34, -1.55, 0.34), (0.28, 1.45, 0.42), (0.16, -0.15, 0.85),
+             (0.13, 2.75, 0.55), (0.09, -3.15, 0.42)]
+    cols = [BLUE, PURPLE, TEAL, PINK, SLATE]
+    x = np.linspace(-4.2, 4.2, 700)
+    mix = np.zeros_like(x)
+    peaks = []
+    for (pi, mu, sd), c in zip(comps, cols):
+        y = pi * np.exp(-0.5 * ((x - mu) / sd) ** 2) / (sd * np.sqrt(2 * np.pi))
+        mix += y
+        peaks.append(pi / (sd * np.sqrt(2 * np.pi)))
+        ax.plot(x, y, color=c, lw=1.0, ls=(0, (4, 3)), zorder=3)
+        ax.fill_between(x, 0, y, color=c, alpha=0.07, zorder=1)
+
+    ax.fill_between(x, 0, mix, color=ACCENT, alpha=0.16, zorder=2)
+    ax.plot(x, mix, color=ACCENT, lw=1.9, zorder=4)
+    ax.axhline(0, color=FAINT, lw=0.9, zorder=1)
+
+    for i, ((pi, mu, sd), c) in enumerate(zip(comps, cols)):
+        ax.plot([mu], [peaks[i] * 0.26], marker="o", ms=4.0, color=c, zorder=6)
+        if i == 2:
+            ax.text(mu + 0.10, peaks[i] * 0.26, r"$\pi_3$", ha="left",
+                    fontsize=8.6, color=c, zorder=6)
+        else:
+            ax.text(mu, peaks[i] * 0.26 + 0.020, r"$\pi_%d$" % (i + 1),
+                    ha="center", fontsize=8.6, color=c, zorder=6)
+
+    pi1, mu1, sd1 = comps[0]
+    ax.plot([mu1], [peaks[0] + 0.006], marker="v", ms=4.6, color=BLUE, zorder=7)
+    ax.text(mu1, peaks[0] + 0.052, r"$\mu_1$", ha="center", fontsize=9.2, color=BLUE)
+
+    pi3, mu3, sd3 = comps[2]
+    ys = 0.335
+    ax.annotate("", xy=(mu3 - sd3, ys), xytext=(mu3 + sd3, ys),
+                arrowprops=dict(arrowstyle="<|-|>", color=TEAL, lw=0.9,
+                                shrinkA=0, shrinkB=0))
+    ax.text(mu3, ys + 0.020, r"$\sigma_3$", ha="center", fontsize=9.2, color=TEAL)
+
+    ax.plot([0.16], [0.082], marker="v", ms=4.0, color=MUTED, zorder=6)
+    ax.text(0.16, 0.126, "低谷", ha="center", fontsize=8.4, color=MUTED)
+
+    ax.text(-4.15, 0.505, "密度", fontsize=9.2, color=MUTED, ha="left", va="top")
+    ax.text(4.15, 0.505, "实线为加权和　虚线为五个分量", fontsize=8.4, color=MUTED,
+            ha="right", va="top")
+    ax.set_xlabel(r"潜变量的一维　$\mathbf{z}$", fontsize=9.4)
+    ax.set_yticks([])
+    ax.set_xticks([-4, -2, 0, 2, 4])
     save(fig, "01", "fig01-03")
+
+
+def fig05():
+    """CMA-ES 三代之后的采样几何：协方差从圆收成窄带。"""
+    import numpy as np
+    from matplotlib.patches import Ellipse as _El
+    rng = np.random.default_rng(11)
+    fig, axes = new(7.3, 2.75, ncols=3)
+
+    gens = [
+        ("第 1 代", np.array([-1.05, -0.12]), np.array([[0.28, 0.02], [0.02, 0.28]]),
+         "采样铺成一个圆"),
+        ("第 3 代", np.array([-0.10, 0.05]), np.array([[0.30, 0.13], [0.13, 0.16]]),
+         "开始被拉成椭圆"),
+        ("第 6 代", np.array([0.85, 0.30]), np.array([[0.34, 0.17], [0.17, 0.09]]),
+         "收成一条窄带"),
+    ]
+
+    for ax, (name, m, C, note) in zip(axes, gens):
+        ax.set_xlim(-2.5, 2.5); ax.set_ylim(-1.5, 1.5)
+        ax.set_aspect("equal"); ax.axis("off")
+        S = m + rng.standard_normal((34, 2)) @ np.linalg.cholesky(C).T
+        score = S[:, 0] + 0.5 * S[:, 1]
+        k = np.argsort(-score)[:6]
+        ax.scatter(S[:, 0], S[:, 1], s=11, color=SLATE, alpha=0.45,
+                   linewidths=0, zorder=3)
+        ax.scatter(S[k, 0], S[k, 1], s=20, color=ACCENT, zorder=4, linewidths=0)
+        w, v = np.linalg.eigh(C)
+        ang = np.degrees(np.arctan2(v[1, -1], v[0, -1]))
+        ax.add_patch(_El(m, 4 * np.sqrt(w[-1]), 4 * np.sqrt(w[0]), angle=ang,
+                         fill=False, edgecolor=PURPLE, lw=1.1, ls=(0, (4, 3)),
+                         zorder=5))
+        ax.plot([m[0]], [m[1]], marker="+", ms=11, mew=1.6, color=NAVY, zorder=7)
+        ax.text(-2.42, 1.36, name, fontsize=8.8, color=INK, ha="left", va="top",
+                weight="bold")
+        ax.text(0.5, -0.04, note, transform=ax.transAxes, fontsize=8.4,
+                color=MUTED, ha="center", va="top")
+
+    fig.subplots_adjust(wspace=0.04)
+    save(fig, "01", "fig01-04")
 
 
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

@@ -113,8 +113,118 @@ def fig03():
     label(ax, 0.800, 0.21, "给定动作，预测下一步表征", fs=7.0, color=MUTED)
     save(fig, "06", "fig06-03")
 
+def fig04():
+    """塌缩的四个可观察信号。数据为示意。"""
+    fig, axs = new(7.2, 3.8, ncols=2, nrows=2)
+    fig.subplots_adjust(wspace=0.34, hspace=0.68)
+
+    # A 特征值谱
+    ax = axs[0][0]
+    dims = np.arange(1, 9)
+    healthy = np.array([1.00, 0.86, 0.72, 0.61, 0.52, 0.42, 0.35, 0.28])
+    collapsed = np.array([1.00, 0.07, 0.045, 0.03, 0.022, 0.016, 0.012, 0.009])
+    ax.bar(dims - 0.19, healthy, 0.36, color=GREEN, alpha=0.85, label="健康")
+    ax.bar(dims + 0.19, collapsed, 0.36, color=ACCENT, alpha=0.85, label="塌缩")
+    ax.set_xticks([1, 4, 8])
+    ax.set_xlabel("主成分序号")
+    ax.set_ylabel("归一化特征值")
+    ax.set_ylim(0, 1.12)
+    clean(ax, grid=True)
+    ax.legend(loc="center right", fontsize=7.6)
+    ax.set_title("A　特征值谱", fontsize=7.8, color=MUTED, loc="left", pad=4)
+
+    # B 有效秩
+    ax = axs[0][1]
+    ep = np.arange(0, 61, 2)
+    r_ok = 6 + 26 * (1 - np.exp(-ep / 14.0))
+    r_bad = 32 * np.exp(-ep / 11.0) + 1.2
+    ax.plot(ep, r_ok, color=GREEN, lw=1.3, label="健康")
+    ax.plot(ep, r_bad, color=ACCENT, lw=1.3, ls="--", label="塌缩")
+    ax.axhline(3.2, color=FAINT, lw=0.8, ls=":")
+    ax.set_xlabel("训练轮次")
+    ax.set_ylabel("有效秩")
+    ax.set_ylim(0, 38)
+    clean(ax, grid=True)
+    ax.legend(loc="center right", fontsize=7.6)
+    ax.set_title("B　有效秩随时间", fontsize=7.8, color=MUTED, loc="left", pad=4)
+
+    # C 最近邻一致率
+    ax = axs[1][0]
+    ax.plot(ep, 0.18 + 0.55 * (1 - np.exp(-ep / 18.0)), color=GREEN, lw=1.3, label="健康")
+    ax.plot(ep, 0.02 + 0.16 * np.exp(-ep / 9.0), color=ACCENT, lw=1.3, ls="--", label="塌缩")
+    ax.axhline(0.01, color=FAINT, lw=0.8, ls=":")
+    ax.set_xlabel("训练轮次")
+    ax.set_ylabel("最近邻一致率")
+    ax.set_ylim(0, 0.90)
+    clean(ax, grid=True)
+    ax.legend(loc="center right", fontsize=7.6)
+    ax.set_title("C　最近邻一致率", fontsize=7.8, color=MUTED, loc="left", pad=4)
+
+    # D 损失
+    ax = axs[1][1]
+    ax.plot(ep, 0.62 * np.exp(-ep / 12.0) + 0.22, color=GREEN, lw=1.3, label="健康")
+    ax.plot(ep, 0.55 * np.exp(-ep / 5.0) + 0.004, color=ACCENT, lw=1.3, ls="--", label="塌缩")
+    ax.set_xlabel("训练轮次")
+    ax.set_ylabel("训练损失")
+    ax.set_ylim(0, 1.0)
+    clean(ax, grid=True)
+    ax.legend(loc="upper right", fontsize=7.6)
+    label(ax, 26, 0.60, "损失更低\n表征无用", fs=7.0, color=ACCENT, ha="left")
+    ax.set_title("D　训练损失", fontsize=7.8, color=MUTED, loc="left", pad=4)
+
+    save(fig, "06", "fig06-04")
+
+
+def fig05():
+    """一次规划决策的成本构成。比例量级为示意。"""
+    fig, (ax, ax2) = new(7.4, 2.9, ncols=2, gridspec_kw={"width_ratios": [2.05, 1.0]})
+    fig.subplots_adjust(wspace=0.42)
+    for a in (ax, ax2):
+        a.axis("off")
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax2.set_xlim(0, 1)
+    ax2.set_ylim(0, 1)
+
+    rows = [
+        (0.72, "生成式", [("编码", 3.0, BLUE), ("解码", 36.0, ACCENT), ("打分", 2.0, SLATE)], "≈ 41 ms"),
+        (0.34, "表征式", [("编码", 3.0, BLUE), ("预测", 2.0, PURPLE), ("打分", 2.0, SLATE)], "≈ 7 ms"),
+    ]
+    x0, span = 0.18, 0.60
+    for y, name, parts, tot in rows:
+        label(ax, 0.165, y, name, fs=8.4, ha="right")
+        x = x0
+        for pname, v, c in parts:
+            w = span * v / 41.0
+            ax.add_patch(Rectangle((x, y - 0.06), w, 0.12, facecolor=c, edgecolor="white",
+                                   lw=0.8, alpha=0.88, zorder=3))
+            x += w
+        label(ax, x + 0.015, y, tot, fs=8.0, ha="left", weight="bold")
+
+    # 图例
+    lg = [(BLUE, "编码"), (ACCENT, "解码"), (PURPLE, "预测"), (SLATE, "打分")]
+    lx = 0.18
+    for c, t in lg:
+        ax.add_patch(Rectangle((lx, 0.10), 0.022, 0.035, facecolor=c, edgecolor="none",
+                               alpha=0.88, zorder=3))
+        label(ax, lx + 0.032, 0.118, t, fs=7.4, ha="left")
+        lx += 0.135
+    label(ax, 0.02, 0.98, "单次前向的耗时构成（示意）", fs=7.6, color=MUTED, ha="left", va="top")
+
+    # 右侧：候选数
+    label(ax2, 0.0, 0.90, "100 ms 内可评估的候选数", fs=7.6, color=MUTED, ha="left")
+    for y, n, c, t in ((0.72, 2, ACCENT, "2"), (0.34, 14, PURPLE, "14")):
+        ax2.add_patch(Rectangle((0.02, y - 0.055), 0.86 * n / 14.0, 0.11, facecolor=c,
+                                edgecolor="none", alpha=0.85, zorder=3))
+        label(ax2, 0.02 + 0.86 * n / 14.0 + 0.02, y, f"{t} 条", fs=8.0, ha="left", color=c)
+    label(ax2, 0.02, 0.14, "按 10 Hz 决策、单步评估折算", fs=7.0, color=FAINT, ha="left")
+    label(ax2, 0.02, 0.05, "具体数值随实现变化", fs=7.0, color=FAINT, ha="left")
+    save(fig, "06", "fig06-05")
+
 
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

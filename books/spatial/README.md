@@ -4,7 +4,7 @@
 
 本册讲三维、具身与机器人。
 
-共 10 章 · 82 页
+共  章 · 145 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v6-spatial.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

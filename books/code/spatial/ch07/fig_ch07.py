@@ -82,8 +82,133 @@ def fig02():
     curve_arrow(ax, [(0.7625, 0.425), (0.7625, 0.045), (0.0775, 0.045), (0.0775, 0.098)],
                 color=GREEN, lw=1.1, ms=9)
     label(ax, 0.470, 0.072, "丢掉其余　下一拍重新采样", fs=7.6, color=GREEN)
+    save(fig, "07", "fig07-04")
+
+
+
+def fig03():
+    """三段任务的两种接法：只吃末帧 与 段间插真实观测。"""
+    fig, axes = plt.subplots(2, 1, figsize=(7.2, 4.1), sharex=True)
+    caps = ["每段只吃上一段的末帧", "段间插入一次真实观测"]
+    for ax, cap, mode in zip(axes, caps, ("drift", "anchor")):
+        clean(ax, spines=())
+        ax.set_xlim(0, 3.16); ax.set_ylim(0, 1.0)
+        ax.set_yticks([]); ax.set_xticks([])
+        for k in range(3):
+            box(ax, 0.04 + k, 0.62, 0.92, 0.26, "第 %d 段生成" % (k + 1),
+                fc="#FCFCFD", ec=PINK, fs=8.4)
+            if k:
+                arrow(ax, (0.04 + k - 0.02, 0.75), (0.04 + k + 0.02, 0.75),
+                      color=MUTED, lw=0.9, ms=6)
+        label(ax, 0.02, 0.95, cap, fs=8.8, color=INK, ha="left", weight="bold")
+
+        ts = np.linspace(0.04, 3.04, 400)
+        if mode == "drift":
+            dev = 0.08 + 0.160 * ts
+        else:
+            dev = 0.08 + 0.090 * ((ts - 0.04) % 1.0)
+        ax.plot(ts, dev, color=(PINK if mode == "drift" else GREEN), lw=1.6, zorder=4)
+        ax.axhline(0.36, color=FAINT, lw=0.8, ls="--", zorder=2)
+        if mode == "drift":
+            label(ax, 0.06, 0.438, "可见偏差阈值", fs=7.2, color=FAINT, ha="left")
+            ax.annotate("越过阈值\n后面的段全在错的状态上", xy=(2.85, 0.43), xytext=(1.55, 0.16),
+                        fontsize=7.2, color=PINK,
+                        arrowprops=dict(arrowstyle="-|>", color=PINK, lw=0.8,
+                                        connectionstyle="arc3,rad=0.18"))
+        else:
+            for k in (1, 2):
+                ax.axvline(0.04 + k, color=SLATE, lw=0.9, ls=":", zorder=3)
+                ax.scatter([0.04 + k], [0.10], s=26, color=SLATE, zorder=5,
+                           edgecolor="white", linewidth=0.7)
+            label(ax, 1.54, 0.30, "每次观测把偏差截断", fs=7.2, color=GREEN)
+            label(ax, 1.54, 0.05, "灰点是真实观测，要停下来等它", fs=7.0, color=MUTED)
+    label(axes[0], 3.12, 0.14, "偏离", fs=7.4, color=MUTED, ha="right")
+    axes[1].set_xlabel("时间　三段拼接", fontsize=8.4, color=MUTED, labelpad=6)
+    fig.tight_layout(h_pad=1.0)
     save(fig, "07", "fig07-02")
 
+
+def fig04():
+    """体素数随格子边长的三次方增长，以及稀疏化省下的部分。"""
+    fig, ax = plt.subplots(figsize=(6.6, 3.9))
+    clean(ax, spines=("left", "bottom"))
+    d = np.logspace(np.log10(0.05), np.log10(0.8), 200)
+    total = 6400.0 / d ** 3
+    ax.plot(d, total, color=SLATE, lw=1.7, zorder=3)
+    ax.plot(d, total * 0.02, color=GREEN, lw=1.6, ls="--", zorder=3)
+    ax.fill_between(d, total * 0.02, total, color=SLATE, alpha=0.07, zorder=1)
+
+    pts = [(0.4, "0.4 米\n10 万"), (0.2, "0.2 米\n80 万"),
+           (0.1, "0.1 米\n640 万"), (0.05, "0.05 米\n5100 万")]
+    for x, t in pts:
+        ax.scatter([x], [6400.0 / x ** 3], s=34, color=SLATE, zorder=5,
+                   edgecolor="white", linewidth=0.8)
+        ax.annotate(t, (x, 6400.0 / x ** 3), xytext=(0, 12), textcoords="offset points",
+                    ha="center", va="bottom", fontsize=7.4, color=MUTED)
+
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(0.045, 0.95); ax.set_ylim(1e4, 8e8)
+    ax.set_xticks([0.05, 0.1, 0.2, 0.4, 0.8])
+    ax.set_xticklabels(["0.05", "0.1", "0.2", "0.4", "0.8"])
+    from matplotlib.ticker import NullFormatter, NullLocator
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.set_xlabel("格子边长（米）", fontsize=8.8, color=MUTED, labelpad=6)
+    ax.set_ylabel("体素数", fontsize=8.8, color=MUTED, labelpad=6)
+    ax.tick_params(length=3, width=0.7)
+    ax.text(0.150, 6.0e6, "全部体素", fontsize=8.2, color=SLATE)
+    ax.text(0.062, 1.6e4, "实际占据的约百分之二", fontsize=8.2, color=GREEN)
+    ax.annotate("", xy=(0.115, 1.2e6), xytext=(0.115, 5.0e7),
+                arrowprops=dict(arrowstyle="<|-|>", color=FAINT, lw=0.9))
+    label(ax, 0.125, 6.0e6, "稀疏卷积\n省下的部分", fs=7.4, color=FAINT, ha="left")
+    save(fig, "07", "fig07-03")
+
+
+def fig05():
+    """在环与在旁两条数据流。"""
+    fig, ax = canvas(7.2, 4.2)
+
+    label(ax, 0.020, 0.955, "在环　每一拍都要转一圈", fs=8.8, color=GREEN,
+          weight="bold", ha="left")
+    xs = [0.045, 0.265, 0.485, 0.705]
+    names = ["当前观测", "采样候选", "逐条推演", "打分选一"]
+    for x, t in zip(xs, names):
+        box(ax, x, 0.760, 0.170, 0.130, t, fc="white", ec=GREEN, fs=8.2)
+    for i in range(3):
+        arrow(ax, (xs[i] + 0.174, 0.825), (xs[i + 1] - 0.004, 0.825),
+              color=MUTED, lw=1.0, ms=7)
+    box(ax, 0.905, 0.760, 0.080, 0.130, "执行\n一步", fc="#F2FBF7", ec=GREEN, fs=7.8)
+    arrow(ax, (0.879, 0.825), (0.901, 0.825), color=GREEN, lw=1.1, ms=7)
+    curve_arrow(ax, [(0.945, 0.756), (0.945, 0.705), (0.130, 0.705), (0.130, 0.756)],
+                color=GREEN, lw=1.0, ls=":", ms=8)
+    label(ax, 0.540, 0.678, "下一拍重新观测　预算一百毫秒", fs=7.4, color=MUTED)
+
+    ax.axhline(0.640, color=GRID, lw=0.8)
+
+    label(ax, 0.020, 0.585, "在旁　离线跑一遍流水线", fs=8.8, color=BLUE,
+          weight="bold", ha="left")
+    steps = ["真实数据", "训练\n世界模型", "定向\n生成", "筛选", "混合\n训练"]
+    w2, g2 = 0.150, 0.032
+    x2 = [0.028 + i * (w2 + g2) for i in range(5)]
+    for x, t in zip(x2, steps):
+        box(ax, x, 0.380, w2, 0.140, t, fc="white", ec=BLUE, fs=8.0)
+    for i in range(4):
+        arrow(ax, (x2[i] + w2 + 0.004, 0.450), (x2[i + 1] - 0.004, 0.450),
+              color=MUTED, lw=1.0, ms=7)
+    label(ax, x2[3] + w2 / 2, 0.325, "通过率 百分之五\n成本按可用条数算", fs=7.2, color=ACCENT)
+    label(ax, x2[1] + w2 / 2, 0.330, "可以用大模型\n可以反复采样", fs=7.2, color=MUTED)
+
+    box(ax, 0.300, 0.155, 0.400, 0.100, "部署后的失败回传", fc="#F8FAFF", ec=BLUE, fs=8.0)
+    curve_arrow(ax, [(0.900, 0.376), (0.900, 0.205), (0.704, 0.205)], color=BLUE, lw=1.0,
+                ls="--", ms=7)
+    curve_arrow(ax, [(0.300, 0.205), (0.100, 0.205), (0.100, 0.376)], color=BLUE, lw=1.0,
+                ls="--", ms=7)
+    save(fig, "07", "fig07-05")
+
+
+fig03()
+fig04()
+fig05()
 
 fig01()
 fig02()

@@ -109,6 +109,97 @@ def fig03():
     save(fig, "04", "fig04-03")
 
 
+def fig04():
+    """4.7 节：谱半径与梯度范数。"""
+    fig, ax = plt.subplots(figsize=(6.2, 3.5))
+    T = np.arange(0, 201)
+    for rho, c, ls in ((0.90, ACCENT, "-"), (0.99, GREEN, "-"), (1.00, MUTED, "--"),
+                       (1.01, PINK, "-"), (1.05, PURPLE, ":")):
+        ax.semilogy(T, rho ** T, color=c, lw=1.5, ls=ls, label=r"$\rho=%.2f$" % rho)
+    ax.axhline(1.0, color=FAINT, lw=0.8, ls=":")
+    ax.set_xlabel("回传步数 $T$")
+    ax.set_ylabel(r"梯度范数 $\rho^{T}$")
+    ax.set_xlim(0, 200)
+    ax.set_ylim(1e-6, 1e4)
+    clean(ax, grid=True)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=5, fontsize=8.0,
+              handlelength=1.8, columnspacing=1.0)
+    plt.tight_layout()
+    save(fig, "04", "fig04-04")
+
+
+def fig05():
+    """4.8 节：式 (4.10) 的两项与总计算量。"""
+    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    d = 1024
+    T = np.logspace(2, 5.2, 300)
+    proj = 4 * T * d ** 2
+    attn = 2 * T ** 2 * d
+    ax.loglog(T, proj, color=BLUE, lw=1.3, ls="--", label=r"投影 $4Td^{2}$")
+    ax.loglog(T, attn, color=ACCENT, lw=1.3, ls=":", label=r"注意力 $2T^{2}d$")
+    ax.loglog(T, proj + attn, color=INK, lw=1.8, label="合计")
+    ax.axvline(2 * d, color=MUTED, lw=0.9, ls="-.")
+    ax.annotate(r"$T=2d=2048$", xy=(2 * d, 4 * 2 * d * d ** 2), xytext=(320, 4e10),
+                fontsize=8.2, color=MUTED,
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=2,
+                                shrinkB=4, mutation_scale=7))
+    ax.text(180, 3e9, "投影主导", fontsize=8.2, color=BLUE, ha="left", va="bottom")
+    ax.text(2.4e4, 1.4e13, "平方项主导", fontsize=8.2, color=ACCENT, ha="center", va="bottom")
+    ax.set_xlabel("序列长度 $T$")
+    ax.set_ylabel("每层乘加次数")
+    clean(ax, grid=True)
+    ax.set_ylim(1e8, 3e14)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.28), ncol=3, fontsize=8.2,
+              handlelength=2.0, columnspacing=1.6)
+    ax.text(0.015, 0.94, "取 d = 1024", transform=ax.transAxes, fontsize=7.8,
+            color=FAINT, ha="left", va="top")
+    plt.tight_layout()
+    save(fig, "04", "fig04-05")
+
+
+def fig06():
+    """2.9 节：S4 的递推路径与卷积路径，以及核的衰减。"""
+    fig = plt.figure(figsize=(7.2, 3.9))
+    ax = fig.add_axes([0.04, 0.44, 0.92, 0.50])
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    ax.axis("off")
+    # 上排：两条路径
+    label(ax, 0.02, 0.90, "递推路径", fs=8.8, color=PURPLE, ha="left", weight="bold")
+    for i in range(4):
+        x = 0.06 + i * 0.115
+        box(ax, x, 0.50, 0.085, 0.28, r"$h_%d$" % (i + 1), fc="#F5F3FF", ec=PURPLE,
+            fs=8.6, lw=0.9)
+        if i:
+            arrow(ax, (x - 0.028, 0.64), (x - 0.004, 0.64), color=PURPLE, lw=0.9, ms=7)
+    label(ax, 0.55, 0.64, "串行，每步 $O(N)$，总 $O(TN)$", fs=8.2, color=MUTED, ha="left")
+
+    label(ax, 0.02, 0.355, "卷积路径", fs=8.8, color=GREEN, ha="left", weight="bold")
+    box(ax, 0.06, 0.03, 0.16, 0.22, "核 $\\mathbf{K}$\n式 (4.15)", fc="#ECFDF5", ec=GREEN,
+        fs=7.8, lw=0.9)
+    box(ax, 0.30, 0.03, 0.16, 0.22, "整段输入", fc="white", ec=GREEN, fs=7.8, lw=0.9)
+    box(ax, 0.54, 0.03, 0.16, 0.22, "一次卷积", fc="#ECFDF5", ec=GREEN, fs=7.8, lw=0.9)
+    box(ax, 0.78, 0.03, 0.16, 0.22, "整段输出", fc="white", ec=GREEN, fs=7.8, lw=0.9)
+    for x in (0.225, 0.465, 0.705):
+        arrow(ax, (x, 0.14), (x + 0.07, 0.14), color=FAINT, lw=1.0)
+    label(ax, 0.44, 0.355, "可并行，用 FFT，总 $O(T\\log T)$", fs=8.2, color=MUTED, ha="left")
+
+    ax2 = fig.add_axes([0.10, 0.09, 0.40, 0.26])
+    j = np.arange(0, 40)
+    for rho, c in ((0.6065, ACCENT), (0.95, PURPLE)):
+        ax2.plot(j, rho ** j, marker="o", ms=2.6, lw=1.2, color=c, label=r"$\bar{A}=%.4f$" % rho)
+    ax2.set_xlabel("步数 $j$", fontsize=8.6)
+    ax2.set_ylabel("核 $K_j/K_0$", fontsize=8.6)
+    ax2.set_ylim(0, 1.05)
+    ax2.tick_params(labelsize=8)
+    clean(ax2, grid=True)
+    ax2.legend(fontsize=7.8, handlelength=1.4, loc="upper right")
+    save(fig, "04", "fig04-06")
+
+
 fig01()
 fig02()
 fig03()
+fig04()
+fig05()
+fig06()

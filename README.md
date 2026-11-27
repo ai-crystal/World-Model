@@ -14,12 +14,14 @@
 
 | 册 | 书名 | 一句话 | 页数 | 在线阅读 | PDF |
 | --- | --- | --- | ---: | --- | --- |
-| 01 | [入门册](books/intro/README.md) | 机器如何想象未来 | 73 | [阅读](books/intro/README.md) | <a href="output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 02 | [基础册](books/foundations/README.md) | 概率、表示与生成 | 88 | [阅读](books/foundations/README.md) | <a href="output/v2-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 03 | [潜在册](books/latent/README.md) | 在想象中训练与规划 | 83 | [阅读](books/latent/README.md) | <a href="output/v3-latent.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 04 | [视频册](books/video/README.md) | 生成一个可交互的世界 | 80 | [阅读](books/video/README.md) | <a href="output/v4-video.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 05 | [表征册](books/jepa/README.md) | JEPA 与自监督世界模型 | 72 | [阅读](books/jepa/README.md) | <a href="output/v5-jepa.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
-| 06 | [空间册](books/spatial/README.md) | 三维、具身与机器人 | 82 | [阅读](books/spatial/README.md) | <a href="output/v6-spatial.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 01 | [入门册](books/intro/README.md) | 机器如何想象未来 | 139 | [阅读](books/intro/README.md) | <a href="output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 02 | [基础册](books/foundations/README.md) | 概率、表示与生成 | 146 | [阅读](books/foundations/README.md) | <a href="output/v2-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 03 | [潜在册](books/latent/README.md) | 在想象中训练与规划 | 147 | [阅读](books/latent/README.md) | <a href="output/v3-latent.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 04 | [视频册](books/video/README.md) | 生成一个可交互的世界 | 139 | [阅读](books/video/README.md) | <a href="output/v4-video.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 05 | [表征册](books/jepa/README.md) | JEPA 与自监督世界模型 | 127 | [阅读](books/jepa/README.md) | <a href="output/v5-jepa.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+| 06 | [空间册](books/spatial/README.md) | 三维、具身与机器人 | 145 | [阅读](books/spatial/README.md) | <a href="output/v6-spatial.pdf" target="_blank" rel="noopener" data-router-ignore>下载</a> |
+
+共 843 页，约 54 万字，插图 311 张。
 
 ## 怎么读
 

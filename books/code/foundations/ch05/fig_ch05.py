@@ -95,6 +95,81 @@ def fig03():
     save(fig, "05", "fig05-03")
 
 
+def fig04():
+    """5.4 节：最优判别器是密度比。"""
+    fig, axes = plt.subplots(2, 1, figsize=(6.3, 3.9), sharex=True,
+                             gridspec_kw={"height_ratios": [1.25, 1.0]})
+    x = np.linspace(-2.6, 3.2, 600)
+    pd = np.exp(-0.5 * (x / 0.5) ** 2) / (0.5 * np.sqrt(2 * np.pi))
+    pg = np.exp(-0.5 * ((x - 0.6) / 0.5) ** 2) / (0.5 * np.sqrt(2 * np.pi))
+    ax = axes[0]
+    ax.plot(x, pd, color=BLUE, lw=1.6, label=r"数据 $p_{\mathrm{data}}$")
+    ax.plot(x, pg, color=PINK, lw=1.6, label=r"生成 $p_g$")
+    ax.fill_between(x, pg, color=PINK, alpha=0.07)
+    ax.axvline(0.3, color=MUTED, lw=0.9, ls=":")
+    ax.annotate("两密度交点", xy=(0.30, 0.62), xytext=(1.45, 0.60), fontsize=8.0,
+                color=MUTED, ha="left", va="center",
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=2,
+                                shrinkB=4, mutation_scale=7))
+    ax.set_ylabel("密度", fontsize=9)
+    ax.set_ylim(0, 0.85)
+    clean(ax, grid=True)
+    ax.legend(fontsize=8.4, handlelength=1.6, loc="upper left")
+
+    ax = axes[1]
+    D = pd / (pd + pg)
+    ax.plot(x, D, color=ACCENT, lw=1.7)
+    ax.axhline(0.5, color=FAINT, lw=0.9, ls="--")
+    for xv in (0.0, 0.6):
+        ax.scatter([xv], [pd[np.argmin(abs(x - xv))] / (pd[np.argmin(abs(x - xv))] + pg[np.argmin(abs(x - xv))])],
+                   s=24, color="#7C3F06", zorder=6)
+    ax.text(0.03, 0.60, r"$D^\star(0)=0.673$", fontsize=8.2, color="#7C3F06",
+            transform=ax.transAxes, ha="left", va="bottom")
+    ax.text(0.97, 0.32, r"$D^\star(0.6)=0.327$", fontsize=8.2, color="#7C3F06",
+            transform=ax.transAxes, ha="right", va="bottom")
+    ax.set_ylabel(r"$D^\star(\mathbf{x})$", fontsize=10)
+    ax.set_xlabel("样本空间", fontsize=9)
+    ax.set_ylim(0, 1.05)
+    ax.set_xlim(-2.6, 3.2)
+    clean(ax, grid=True)
+    plt.tight_layout()
+    save(fig, "05", "fig05-04")
+
+
+def fig05():
+    """5.5 节：两个 KL 方向的最优单峰高斯。"""
+    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    x = np.linspace(-5.5, 5.5, 800)
+    s = 0.6
+    p = 0.5 * np.exp(-0.5 * ((x + 3) / s) ** 2) / (s * np.sqrt(2 * np.pi)) \
+        + 0.5 * np.exp(-0.5 * ((x - 3) / s) ** 2) / (s * np.sqrt(2 * np.pi))
+    qf = np.exp(-0.5 * (x / 3.06) ** 2) / (3.06 * np.sqrt(2 * np.pi))
+    qr = np.exp(-0.5 * ((x - 3) / 0.6) ** 2) / (0.6 * np.sqrt(2 * np.pi))
+    ax.fill_between(x, p, color="#D1D5DB", alpha=0.85, label="数据（双峰）")
+    ax.plot(x, qf, color=ACCENT, lw=1.8, label=r"$\mathrm{KL}(p\|q)$ 的解")
+    ax.plot(x, qr, color=PURPLE, lw=1.8, label=r"$\mathrm{KL}(q\|p)$ 的解")
+    ax.annotate("两峰之间被填平", xy=(0.0, 0.09), xytext=(-1.9, 0.46), fontsize=8.2,
+                color=ACCENT, ha="center",
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=2,
+                                shrinkB=4, mutation_scale=7))
+    ax.annotate("左峰完全没覆盖", xy=(-3.0, 0.30), xytext=(-4.9, 0.60), fontsize=8.2,
+                color=PURPLE, ha="left",
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=2,
+                                shrinkB=4, mutation_scale=7))
+    ax.set_xlabel("样本空间", fontsize=9)
+    ax.set_ylabel("密度", fontsize=9)
+    ax.set_xlim(-5.5, 5.5)
+    ax.set_ylim(0, 0.75)
+    clean(ax, grid=True)
+    ax.legend(fontsize=8.2, handlelength=1.8, loc="upper right")
+    ax.text(0.30, 0.90, "KL 数值：橙色 3.71 奈特，紫色 0.69 奈特", transform=ax.transAxes,
+            fontsize=7.8, color=FAINT, ha="left", va="bottom")
+    plt.tight_layout()
+    save(fig, "05", "fig05-05")
+
+
 fig01()
 fig02()
 fig03()
+fig04()
+fig05()

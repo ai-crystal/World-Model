@@ -95,7 +95,67 @@ def fig03():
     save(fig, "07", "fig07-03")
 
 
+def fig04():
+    fig, ax = plt.subplots(figsize=(6.6, 2.9))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    vals = [0.42, 0.88, 1.15, 0.60, 1.32, 0.95, 0.35, 1.05,
+            0.74, 0.52, 7.60, 1.20, 0.68, 0.91]
+    xs = np.arange(len(vals))
+    for x, v in zip(xs, vals):
+        c = PINK if v > 4 else BLUE
+        ax.bar(x, v, width=0.62, color=c, alpha=0.30 if v > 4 else 0.22,
+               edgecolor=c, lw=0.9, zorder=3)
+
+    mean = np.mean(vals)
+    med = np.median(vals)
+    ax.axhline(mean, color=ACCENT, lw=1.4, ls=(0, (5, 3)), zorder=4)
+    ax.axhline(med, color=GREEN, lw=1.4, zorder=4)
+    ax.legend([Line2D([], [], color=ACCENT, lw=1.4, ls=(0, (5, 3))),
+               Line2D([], [], color=GREEN, lw=1.4)],
+              ["算术平均 %.2f" % mean, "中位数 %.2f" % med],
+              loc="upper right", fontsize=8.0, handlelength=2.2,
+              bbox_to_anchor=(1.0, 1.02))
+
+    ax.annotate("人类分数很低的游戏\n比值被放大", xy=(10, 7.4), xytext=(7.2, 5.6),
+                fontsize=7.6, color=PINK,
+                arrowprops=dict(arrowstyle="-|>", color=PINK, lw=0.9,
+                                shrinkA=2, shrinkB=6))
+    ax.set_xticks(xs)
+    ax.set_xticklabels(["游戏 %d" % (i + 1) for i in xs], fontsize=6.6, rotation=0)
+    ax.set_ylabel("人类归一化分数", fontsize=8.8, color=MUTED)
+    ax.set_ylim(0, 8.6)
+    ax.set_xlim(-0.8, 13.8)
+    ax.set_yticks([0, 1, 2, 4, 6, 8])
+    ax.tick_params(axis="x", length=0)
+    save(fig, "07", "fig07-04")
+
+
+def fig05():
+    fig, ax = plt.subplots(figsize=(6.4, 2.9))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    items = [("模拟次数", 9.5), ("状态归一化", 7.8), ("数据增强方式", 6.4),
+             ("学习率与批次", 5.2), ("评估用 EMA", 3.6), ("树的重用", 3.0)]
+    ys = np.arange(len(items))[::-1]
+    for y, (name, v) in zip(ys, items):
+        ax.barh(y, v, height=0.56, color=PURPLE, alpha=0.20, edgecolor=PURPLE, lw=0.9, zorder=3)
+
+    ax.set_yticks(ys)
+    ax.set_yticklabels([it[0] for it in items], fontsize=8.2)
+    ax.set_xlabel("相对影响幅度（示意）", fontsize=8.8, color=MUTED)
+    ax.set_xlim(0, 11.6)
+    ax.set_xticks([])
+    ax.tick_params(axis="y", length=0)
+    ax.text(11.4, -1.0, "叠在一起足以解释两份复现的数字差异", fontsize=7.6,
+            color=MUTED, ha="right")
+    ax.set_ylim(-1.35, len(items) - 0.4)
+    save(fig, "07", "fig07-05")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

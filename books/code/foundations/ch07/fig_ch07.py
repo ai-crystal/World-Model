@@ -85,7 +85,7 @@ def fig02():
     label(ax, 0.805, 0.60, "维度间相关矩阵", fs=7.6, color=PURPLE)
     label(ax, 0.805, 0.265, "对角线撑住方差", fs=7.4, color=PURPLE)
     label(ax, 0.805, 0.205, "非对角压到零", fs=7.4, color=MUTED)
-    save(fig, "07", "fig07-02")
+    save(fig, "07", "fig07-03")
 
 
 def fig03():
@@ -118,9 +118,104 @@ def fig03():
     label(ax, 0.755, 0.645, "训练", fs=7.2, color=PURPLE)
     label(ax, 0.882, 0.645, "训练", fs=7.2, color=PURPLE)
     label(ax, 0.83, 0.25, "整体跟着任务走", fs=7.4, color=MUTED)
-    save(fig, "07", "fig07-03")
+    save(fig, "07", "fig07-06")
+
+
+# ---------- 以下为第二轮扩写新增 ----------
+
+def _mi_bound(rho, Ns, M=40000, seed=0):
+    rng = np.random.default_rng(seed)
+    c = rng.normal(size=M)
+    x = rho * c + np.sqrt(1 - rho ** 2) * rng.normal(size=M)
+    logr = (-0.5 * (x - rho * c) ** 2 / (1 - rho ** 2)
+            + 0.5 * x ** 2 - 0.5 * np.log(1 - rho ** 2))
+    r = np.exp(np.clip(logr, -30, 30))
+    I = -0.5 * np.log(1 - rho ** 2)
+    out = []
+    for N in Ns:
+        L = np.mean(np.log1p((N - 1) / r))
+        out.append(np.log(N - 1) - L)
+    return I, np.array(out)
+
+
+def fig_bound():
+    """图 7-2 InfoNCE 下界随负样本数的变化（高斯变例实算）。"""
+    Ns = np.unique(np.round(np.logspace(np.log10(2), np.log10(8192), 70)).astype(int))
+    fig, ax = plt.subplots(figsize=(6.6, 3.2))
+    for rho, col, nm in ((0.80, ACCENT, r"$\rho=0.8$"), (0.45, BLUE, r"$\rho=0.45$")):
+        I, b = _mi_bound(rho, Ns, seed=int(rho * 100))
+        ax.plot(Ns, b, color=col, lw=1.6, label=nm + " 的下界")
+        ax.axhline(I, color=col, lw=1.0, ls="--", alpha=0.75)
+    ax.set_xscale("log")
+    ax.set_xlabel("负样本数 $N$（对数轴）", fontsize=9.2)
+    ax.set_ylabel("下界估计（nat）", fontsize=9.2)
+    ax.set_ylim(-0.95, 0.86)
+    ax.axhline(0, color=FAINT, lw=0.7)
+    ax.legend(loc="lower right", fontsize=8.2)
+    label(ax, 2.3, -0.62, "下界为负", fs=7.6, color=MUTED, ha="left")
+    label(ax, 9000, 0.635, "真实互信息（虚线）", fs=7.4, color=ACCENT, ha="right")
+    clean(ax, grid=True)
+    fig.text(0.99, 0.02, "虚线为真实互信息，闭式最优 critic", ha="right", va="bottom",
+             fontsize=7.4, color=FAINT)
+    plt.tight_layout()
+    save(fig, "07", "fig07-02")
+
+
+def fig_mask():
+    """图 7-4 掩码比例的两头难处（示意）。"""
+    r = np.linspace(0.02, 0.98, 400)
+    interp = 1.0 / (1.0 + np.exp((r - 0.34) / 0.09))
+    context = 1.0 / (1.0 + np.exp((r - 0.88) / 0.065))
+    fig, ax = plt.subplots(figsize=(6.6, 3.0))
+    ax.axvspan(0.52, 0.86, color=GRID, alpha=0.65, lw=0, zorder=0)
+    ax.plot(r, interp, color=ACCENT, lw=1.7, label="靠邻域插值就能补对")
+    ax.plot(r, context, color=BLUE, lw=1.7, label="剩下的上下文够确定内容")
+    ax.axvline(0.75, color=GREEN, lw=1.2, ls=":")
+    label(ax, 0.755, 0.94, "七成半", fs=8, color=GREEN, ha="left")
+    label(ax, 0.69, 0.30, "有效区间", fs=8, color=MUTED)
+    ax.annotate("", xy=(0.52, 0.20), xytext=(0.86, 0.20),
+                arrowprops=dict(arrowstyle="<->", color=MUTED, lw=0.9))
+    ax.set_xlabel("掩码比例", fontsize=9.2)
+    ax.set_ylabel("相对程度", fontsize=9.2)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1.14)
+    ax.set_yticks([])
+    ax.legend(loc="lower left", fontsize=8.2)
+    clean(ax, grid=False)
+    fig.text(0.99, 0.02, "趋势示意，纵轴无绝对刻度", ha="right", va="bottom",
+             fontsize=7.4, color=FAINT)
+    plt.tight_layout()
+    save(fig, "07", "fig07-04")
+
+
+def fig_sigmoid():
+    """图 7-5 两种损失对单个负样本的梯度权重（实算）。"""
+    sim = np.linspace(-0.5, 1.0, 400)
+    tau = 0.07
+    fig, ax = plt.subplots(figsize=(6.6, 3.0))
+    for N, ls in ((256, "-"), (65536, "--")):
+        prob = np.exp(sim / tau) / (np.exp(sim / tau) + N - 1)
+        ax.plot(sim, prob, color=ACCENT, lw=1.6, ls=ls, label="softmax  $N=%d$" % N)
+    ax.plot(sim, 1.0 / (1.0 + np.exp(-sim / tau)), color=GREEN, lw=1.7,
+            label="sigmoid 对判")
+    ax.set_xlabel("负样本与锚点的余弦相似度", fontsize=9.2)
+    ax.set_ylabel("分到的梯度权重", fontsize=9.2)
+    ax.set_yscale("log")
+    ax.set_ylim(1e-6, 4)
+    ax.set_xlim(-0.5, 1.0)
+    ax.legend(loc="lower right", fontsize=8.2)
+    label(ax, -0.46, 1.9, "相似度接近零时两者差两个数量级", fs=7.6, color=MUTED, ha="left")
+    clean(ax, grid=True)
+    fig.text(0.99, 0.02, "温度取 0.07，纵轴取对数", ha="right", va="bottom",
+             fontsize=7.4, color=FAINT)
+    plt.tight_layout()
+    save(fig, "07", "fig07-05")
+
 
 
 fig01()
 fig02()
+fig_bound()
+fig_mask()
+fig_sigmoid()
 fig03()

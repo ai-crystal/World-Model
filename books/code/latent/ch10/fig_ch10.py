@@ -99,7 +99,104 @@ def fig03():
     save(fig, "10", "fig10-03")
 
 
+def fig04():
+    fig, ax = plt.subplots(figsize=(6.4, 2.9))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    H = np.linspace(0.2, 50, 400)
+    lin = H
+    sq = np.sqrt(H)
+    ex = (1.05 ** H - 1) / 0.05
+
+    ax.plot(H, lin, color=BLUE, lw=1.7)
+    ax.plot(H, sq, color=GREEN, lw=1.7)
+    ax.plot(H, ex, color=ACCENT, lw=1.7)
+    ax.set_yscale("log")
+    ax.set_xlabel("推演步数 $H$", fontsize=8.6, color=MUTED)
+    ax.set_ylabel("误差放大倍数（对数轴）", fontsize=8.6, color=MUTED)
+    ax.set_xlim(0, 50)
+    ax.set_ylim(0.8, 900)
+    ax.legend([Line2D([], [], color=ACCENT, lw=1.7), Line2D([], [], color=BLUE, lw=1.7),
+               Line2D([], [], color=GREEN, lw=1.7)],
+              ["指数放大 $L=1.05$", "线性上界", "平方根上界"],
+              loc="upper left", fontsize=8.0)
+
+    ax.text(38.5, 22.0, "线性", fontsize=7.6, color=BLUE, ha="right")
+    ax.text(46.0, 9.4, "平方根", fontsize=7.6, color=GREEN, ha="right")
+    ax.text(47.5, 400.0, "五十步约 209 倍", fontsize=7.6, color=ACCENT, ha="right")
+    save(fig, "10", "fig10-04")
+
+
+def fig05():
+    fig, ax = plt.subplots(figsize=(6.0, 3.2))
+    clean(ax, grid=False, spines=("left", "bottom"))
+
+    xs = np.linspace(-3, 3, 240)
+    ys = np.linspace(-2, 2, 200)
+    X, Y = np.meshgrid(xs, ys)
+    base = -0.45 * ((X + 1.0) ** 2 / 5.0 + (Y - 0.5) ** 2 / 2.0)
+    spike = 1.6 * np.exp(-(((X - 1.2) ** 2) / 0.14 + ((Y + 0.75) ** 2) / 0.12))
+    V = base + spike
+    lv = np.linspace(V.min(), V.max(), 16)
+    ax.contourf(X, Y, V, levels=lv, cmap="YlOrBr", alpha=0.85)
+    ax.contour(X, Y, V, levels=lv, colors="white", linewidths=0.5, alpha=0.55)
+
+    rng = np.random.default_rng(5)
+    px = 1.2 + rng.normal(0, 0.11, 200)
+    py = -0.75 + rng.normal(0, 0.09, 200)
+    ax.scatter(px, py, s=6, color=PURPLE, alpha=0.55, linewidths=0, zorder=5)
+
+    ax.annotate("模型价值面的尖峰", xy=(0.95, -0.95), xytext=(-1.9, -1.55),
+                fontsize=7.8, color=INK,
+                arrowprops=dict(arrowstyle="-|>", color=INK, lw=0.9,
+                                shrinkA=3, shrinkB=5))
+    ax.annotate("策略密度堆在这里", xy=(1.45, -0.55), xytext=(1.55, 0.95),
+                fontsize=7.8, color=PURPLE,
+                arrowprops=dict(arrowstyle="-|>", color=PURPLE, lw=0.9,
+                                shrinkA=3, shrinkB=5))
+    ax.text(-2.9, 1.75, "颜色越深表示模型估值越高", fontsize=7.2, color=INK)
+    ax.set_xlim(-3, 3)
+    ax.set_ylim(-2, 2)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.set_xlabel("状态空间中的位置　→", fontsize=8.4, color=MUTED)
+    ax.set_ylabel("模型价值", fontsize=8.4, color=MUTED)
+    save(fig, "10", "fig10-05")
+
+
+def fig06():
+    fig, ax = canvas(7.6, 3.0)
+
+    labels = ["离线数据集", "世界模型", "潜空间推演", "策略"]
+    xs = [0.030, 0.230, 0.430, 0.630]
+    for x, t in zip(xs, labels):
+        box(ax, x, 0.560, 0.150, 0.150, t, fc="white", ec=INK, fs=8.2)
+    for i in range(3):
+        arrow(ax, (xs[i] + 0.153, 0.635), (xs[i + 1] - 0.004, 0.635), color=MUTED, lw=1.2)
+
+    box(ax, 0.630, 0.200, 0.150, 0.130, "回报评估", fc="#F5F3FF", ec=PURPLE, fs=7.8)
+    arrow(ax, (0.675, 0.557), (0.675, 0.333), color=PURPLE, lw=1.1)
+    label(ax, 0.662, 0.445, "动作", fs=7.2, color=PURPLE, ha="right")
+    arrow(ax, (0.745, 0.333), (0.745, 0.557), color=PURPLE, lw=1.1, ls=(0, (4, 2)))
+    label(ax, 0.758, 0.445, "梯度", fs=7.2, color=PURPLE, ha="left")
+    label(ax, 0.600, 0.275, "只在模型里算", fs=7.4, color=PURPLE, ha="right")
+    label(ax, 0.600, 0.225, "不回真实环境", fs=7.4, color=PURPLE, ha="right")
+
+    box(ax, 0.845, 0.560, 0.130, 0.150, "真实环境", fc="white", ec=FAINT, fs=7.8, ls=(0, (3, 3)))
+    ax.plot([0.800, 0.830], [0.680, 0.590], color=PINK, lw=1.8, zorder=6)
+    ax.plot([0.800, 0.830], [0.590, 0.680], color=PINK, lw=1.8, zorder=6)
+
+    label(ax, 0.470, 0.900, "整条链上没有一次真实交互", fs=8.6, color=MUTED)
+    label(ax, 0.910, 0.470, "训练时不连", fs=7.4, color=PINK)
+    label(ax, 0.105, 0.470, "固定不变", fs=7.4, color=FAINT)
+    frame_note(ax, "示意　离线路线与在线路线的差别在右侧", y=0.02)
+    save(fig, "10", "fig10-06")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()
+    fig06()

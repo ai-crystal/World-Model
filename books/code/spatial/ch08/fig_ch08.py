@@ -29,7 +29,7 @@ def fig01():
     box(ax, 0.180, 0.150, 0.250, 0.120, "闭环仿真　重放与造场景", fc=SOFT[0], ec=BLUE, fs=8.0)
     curve_arrow(ax, [(0.430, 0.210), (0.520, 0.210)], color=BLUE, lw=1.0, ls="--")
     label(ax, 0.180, 0.095, "生成的数据灌回训练", fs=7.4, color=BLUE)
-    save(fig, "08", "fig08-01")
+    save(fig, "08", "fig08-03")
 
 
 def fig02():
@@ -52,8 +52,89 @@ def fig02():
                 ax.plot([x + 0.035, x + 0.265], [y - 0.062, y - 0.062],
                         color="#EEF0F2", lw=0.8, zorder=2)
     label(ax, 0.500, 0.905, "锚点不同　不能跨着比", fs=8.6, color=INK)
+    save(fig, "08", "fig08-05")
+
+
+
+def fig03():
+    """占用预测的精度随预测步长的衰减。"""
+    fig, ax = plt.subplots(figsize=(6.6, 3.8))
+    clean(ax, spines=("left", "bottom"))
+    t = np.linspace(0, 3.0, 120)
+    hard = np.exp(-(t / 1.05) ** 1.9)
+    soft = np.exp(-(t / 1.55) ** 2.6)
+    first = 0.995 - 0.012 * t
+    ax.plot(t, hard, color=SLATE, lw=1.6, label="全程真值历史训练")
+    ax.plot(t, soft, color=GREEN, lw=1.8, label="训练时混入自生成历史")
+    ax.plot(t, first, color=PINK, lw=1.3, ls="--", label="每步都喂真值（不可部署）")
+    ax.axhline(0.5, color=FAINT, lw=0.8, ls=":")
+    ax.text(0.03, 0.53, "可用的下限", fontsize=7.4, color=FAINT)
+    ax.set_xlim(0, 3.0); ax.set_ylim(0, 1.02)
+    ax.set_xticks([0, 0.5, 1.0, 1.5, 2.0, 2.5, 3.0])
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_yticklabels(["0", "25%", "50%", "75%", "100%"])
+    ax.set_xlabel("预测步长（秒）", fontsize=8.8, color=MUTED, labelpad=6)
+    ax.set_ylabel("IoU 相对第一步", fontsize=8.8, color=MUTED, labelpad=8)
+    ax.tick_params(length=3, width=0.7)
+    ax.legend(loc="lower left", fontsize=8.0, handlelength=1.8)
+    ax.annotate("", xy=(1.62, 0.30), xytext=(1.62, 0.62),
+                arrowprops=dict(arrowstyle="<|-|>", color=FAINT, lw=0.9))
+    ax.text(1.68, 0.46, "混合训练挣来的差距", fontsize=7.4, color=FAINT)
+    save(fig, "08", "fig08-01")
+
+
+def fig04():
+    """反事实敏感性测试。"""
+    fig, ax = plt.subplots(figsize=(6.2, 3.7))
+    clean(ax, spines=("left", "bottom"))
+    d = np.linspace(0, 1.0, 100)
+    good = 0.86 * d ** 0.85
+    weak = 0.10 * d ** 0.45
+    ax.plot(d, good, color=GREEN, lw=1.8)
+    ax.plot(d, weak, color=PINK, lw=1.8, ls="--")
+    ax.fill_between(d, weak, good, color=GREEN, alpha=0.06)
+    ax.set_xlim(0, 1.0); ax.set_ylim(0, 1.0)
+    ax.set_xlabel("两组输入动作的差　归一", fontsize=8.8, color=MUTED, labelpad=6)
+    ax.set_ylabel("生成结果的差　归一", fontsize=8.8, color=MUTED, labelpad=6)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.tick_params(length=3, width=0.7)
+    ax.text(0.70, 0.76, "动作条件生效", fontsize=8.2, color=GREEN)
+    ax.text(0.66, 0.155, "动作被外推替代\n给什么都一样", fontsize=8.0, color=PINK)
+    ax.annotate("", xy=(0.855, 0.096), xytext=(0.855, 0.748),
+                arrowprops=dict(arrowstyle="<|-|>", color=FAINT, lw=0.9))
+    ax.text(0.62, 0.420, "这一段差距\n就是控制能力", fontsize=7.6, color=FAINT)
     save(fig, "08", "fig08-02")
 
+
+def fig05():
+    """闭环评测的三档协议。"""
+    fig, ax = canvas(7.2, 4.1)
+    rows = [
+        (0.720, "记录回放", SLATE,
+         ["其他车按日志", "自车自由", "物理只推自车"], "最便宜　偏离后其他车行为失真"),
+        (0.440, "非反应式伪闭环", BLUE,
+         ["前段全体按日志", "后段只评分", "多项子指标"], "可复现　看不到真正的交互"),
+        (0.160, "全反应式", GREEN,
+         ["智能体响应自车", "物理引擎推进", "生成模型替代规则"], "最接近真实　有仿真到真实的差距"),
+    ]
+    for y, name, c, boxes, note in rows:
+        label(ax, 0.020, y + 0.155, name, fs=8.8, color=c, weight="bold", ha="left")
+        xs = [0.020, 0.240, 0.460]
+        for x, t in zip(xs, boxes):
+            box(ax, x, y, 0.175, 0.115, t, fc="white", ec=c, fs=7.9)
+        for i in range(2):
+            arrow(ax, (xs[i] + 0.180, y + 0.0575), (xs[i + 1] - 0.006, y + 0.0575),
+                  color=MUTED, lw=0.9, ms=6)
+        arrow(ax, (0.640, y + 0.0575), (0.662, y + 0.0575), color=c, lw=1.0, ms=7)
+        label(ax, 0.670, y + 0.0575, note, fs=7.3, color=MUTED, ha="left")
+    label(ax, 0.500, 0.055, "成本与真实性同步上升　保真度决定了能得出什么结论", fs=8.2, color=FAINT)
+    save(fig, "08", "fig08-04")
+
+
+fig03()
+fig04()
+fig05()
 
 fig01()
 fig02()

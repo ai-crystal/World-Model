@@ -59,9 +59,114 @@ def fig02():
     ax.set_ylim(0, 12)
     clean(ax, grid=True)
     ax.legend(loc="upper left")
+    save(fig, "04", "fig04-05")
+
+
+def fig03():
+    fig, ax = canvas(6.9, 3.7)
+
+    box(ax, 0.030, 0.760, 0.170, 0.135, "上一步\nh, z 与动作 a", fc="white", ec=SLATE, fs=7.4)
+    arrow(ax, (0.204, 0.828), (0.272, 0.828), color=SLATE, lw=1.1)
+
+    ax.add_patch(Ellipse((0.325, 0.828), 0.105, 0.125, facecolor="#EEF2FF",
+                         edgecolor=PURPLE, lw=1.3, zorder=4))
+    label(ax, 0.325, 0.828, r"$\mathbf{h}_t$", fs=10.5, color=PURPLE)
+    label(ax, 0.325, 0.738, "确定性", fs=7.2, color=MUTED)
+
+    arrow(ax, (0.380, 0.800), (0.500, 0.752), color=ACCENT, lw=1.1)
+    arrow(ax, (0.372, 0.760), (0.500, 0.505), color=ACCENT, lw=1.1)
+
+    box(ax, 0.505, 0.665, 0.170, 0.120, "先验\n" + r"$p(\mathbf{z}_t\mid\mathbf{h}_t)$",
+        fc="white", ec=ACCENT, fs=7.8)
+    box(ax, 0.505, 0.415, 0.170, 0.120, "后验\n" + r"$q(\mathbf{z}_t\mid\mathbf{h}_t,\mathbf{o}_t)$",
+        fc="white", ec=ACCENT, fs=7.4)
+
+    box(ax, 0.300, 0.255, 0.120, 0.115, r"$\mathbf{o}_t$", fc="white", ec=NAVY, fs=9.4)
+    arrow(ax, (0.424, 0.318), (0.502, 0.432), color=NAVY, lw=1.1)
+
+    for cy, sub in ((0.725, "推演时用"), (0.475, "训练时用")):
+        ax.add_patch(Ellipse((0.775, cy), 0.115, 0.120, facecolor="#FEF3EC",
+                             edgecolor=ACCENT, lw=1.3, zorder=4))
+        label(ax, 0.775, cy, r"$\mathbf{z}_t$", fs=10.5, color=ACCENT)
+        label(ax, 0.845, cy, sub, fs=7.2, color=MUTED, ha="left")
+    arrow(ax, (0.678, 0.725), (0.712, 0.725), color=ACCENT, lw=1.1)
+    arrow(ax, (0.678, 0.475), (0.712, 0.475), color=ACCENT, lw=1.1)
+
+    arrow(ax, (0.775, 0.660), (0.775, 0.545), color=INK, lw=1.2, style="<|-|>", ms=7)
+    label(ax, 0.742, 0.596, "KL 项把它们拉近", fs=7.4, color=INK, ha="right")
+
+    label(ax, 0.030, 0.120, "推演时没有观测，后验这条路断开，只能用先验；两者差太远，推演一开始就跑偏",
+          fs=7.4, color=FAINT, ha="left")
     save(fig, "04", "fig04-02")
+
+
+def fig04():
+    fig, ax = plt.subplots(figsize=(6.4, 3.3))
+    h = np.arange(1, 61)
+    bias = 0.62 * np.exp(-h / 25.0)
+    var = 0.0136 * h
+    cost = 0.010 * h
+    ax.plot(h, bias, color=BLUE, lw=1.7, label="回报估计的偏差")
+    ax.plot(h, var, color=PINK, lw=1.7, label="回报估计的方差")
+    ax.plot(h, bias + var, color=INK, lw=1.9, label="两者之和")
+    ax.plot(h, cost, color=FAINT, lw=1.4, ls="--", label="计算成本")
+    ax.set_xlabel("想象推演的步数 $H$", fontsize=9, color=MUTED)
+    ax.set_ylabel("相对量（示意）", fontsize=9, color=MUTED)
+    ax.set_xlim(1, 60)
+    ax.set_ylim(0, 1.05)
+    clean(ax, grid=True)
+    ax.axvline(15, color=FAINT, lw=0.9, ls=":")
+    ax.text(16, 0.97, "常见的取值", fontsize=7.4, color=FAINT, va="top")
+    ax.legend(loc="upper left", fontsize=7.6)
+    save(fig, "04", "fig04-03")
+
+
+def fig05():
+    fig, ax = canvas(6.8, 3.4)
+
+    row1 = [("徒手打树", "木头"), ("工作台", "木板"), ("木镐", "木板 + 木棍"),
+            ("采石头", "圆石"), ("石镐", "圆石 + 木棍")]
+    row2 = [("挖铁矿", "需要石镐"), ("烧炼", "需要燃料"), ("铁镐", "铁 + 木棍"),
+            ("钻石", "奖励只有一次")]
+    w, gap = 0.155, 0.028
+    y1, y2, hh = 0.700, 0.395, 0.140
+
+    for i, (t, sub) in enumerate(row1):
+        x = 0.030 + i * (w + gap)
+        box(ax, x, y1, w, hh, "", fc="white", ec=INK, lw=1.1)
+        label(ax, x + w / 2, y1 + 0.094, t, fs=8.2, color=INK)
+        label(ax, x + w / 2, y1 + 0.038, sub, fs=7.0, color=MUTED)
+        if i:
+            arrow(ax, (x - gap, y1 + 0.070), (x - 0.004, y1 + 0.070), color=FAINT, lw=1.0)
+
+    xs = [0.822, 0.624, 0.426, 0.228]
+    for i, (t, sub) in enumerate(row2):
+        x = xs[i]
+        last = (t == "钻石")
+        box(ax, x, y2, w, hh, "", fc="#FDF2F8" if last else "#EFF4FF",
+            ec=PINK if last else BLUE, lw=1.3 if last else 1.1)
+        label(ax, x + w / 2, y2 + 0.094, t, fs=8.2,
+              color=PINK if last else BLUE, weight="bold" if last else "normal")
+        label(ax, x + w / 2, y2 + 0.038, sub, fs=7.0, color=MUTED)
+        if i:
+            x_prev = xs[i - 1]
+            arrow(ax, (x_prev - 0.004, y2 + 0.070), (x + w + 0.004, y2 + 0.070),
+                  color=FAINT, lw=1.0)
+
+    arrow(ax, (0.822 + w / 2, y1 - 0.004), (0.822 + w / 2, y2 + hh + 0.004),
+          color=FAINT, lw=1.0)
+
+    label(ax, 0.030, 0.930, "每一格都是一次资源转换，箭头表示前置条件", fs=7.6,
+          color=MUTED, ha="left")
+    label(ax, 0.030, 0.560, "第二行从右往左读", fs=7.2, color=FAINT, ha="left")
+    label(ax, 0.030, 0.290, "中间任何一步预测错，后面的全部作废", fs=7.6, color=MUTED, ha="left")
+    label(ax, 0.030, 0.220, "奖励只在最右端出现一次，其余全部是零", fs=7.6, color=MUTED, ha="left")
+    save(fig, "04", "fig04-04")
 
 
 if __name__ == "__main__":
     fig01()
     fig02()
+    fig03()
+    fig04()
+    fig05()

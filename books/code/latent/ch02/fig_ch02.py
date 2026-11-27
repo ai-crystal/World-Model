@@ -123,7 +123,75 @@ def fig03():
     save(fig, "02", "fig02-03")
 
 
+def fig05():
+    """折扣质量随视野的累积。"""
+    import numpy as np
+    fig, ax = new(6.6, 3.3)
+    clean(ax, grid=True)
+    ax.set_xlim(0, 50); ax.set_ylim(0, 1.02)
+
+    H = np.arange(0, 51)
+    for g, c, ls in [(0.90, BLUE, (0, (5, 3))), (0.95, TEAL, (0, (3, 2))),
+                     (0.99, ACCENT, "-")]:
+        ax.plot(H, 1 - g ** H, color=c, lw=1.6, ls=ls, zorder=3)
+        y12 = 1 - g ** 12
+        ax.plot([12], [y12], marker="o", ms=4.2, color=c, zorder=5)
+        tx, ty, ha = (14.0, 0.015, "left") if g == 0.99 else (10.4, y12 + 0.075, "right")
+        ax.text(tx, ty if g == 0.99 else y12 + 0.075,
+                r"$\gamma=%.2f$　%.0f%%" % (g, 100 * y12),
+                fontsize=8.6, color=c, va="bottom", ha=ha)
+
+    ax.axvline(12, color=FAINT, lw=0.9, ls=(0, (2, 3)), zorder=1)
+    ax.text(11.3, 1.0, r"$H=12$", fontsize=9, color=MUTED, ha="right", va="top")
+    ax.set_xlabel(r"规划视野 $H$", fontsize=9.6)
+    ax.set_ylabel(r"覆盖的折扣质量 $1-\gamma^{H}$", fontsize=9.6)
+    ax.set_yticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_xticks([0, 12, 25, 38, 50])
+    ax.set_axisbelow(True)
+    ax.text(49, 0.06, "示意　按式 (2.10) 计算", fontsize=8.2, color=FAINT,
+            ha="right", va="bottom")
+    save(fig, "02", "fig02-05")
+
+
+def fig04():
+    """CEM 在潜空间里的一次决策循环。"""
+    fig, ax = canvas(7.1, 3.9)
+    band(ax, 0.02, 0.02, 0.96, 0.94, "", fc="#FCFCFD", ec="#E5E7EB")
+
+    box(ax, 0.035, 0.685, 0.175, 0.135, "当前状态\n" + r"$\mathbf{h}_t,\ \mathbf{z}_t$",
+        fc="white", ec=NAVY, fs=8.6)
+    box(ax, 0.035, 0.465, 0.175, 0.135, "上一时刻的解\n右移一格作初值",
+        fc="white", ec=NAVY, fs=8.3)
+    box(ax, 0.265, 0.615, 0.225, 0.135, "从对角高斯采样\n" + r"$N$ 条动作序列",
+        fc="white", ec=PURPLE, fs=8.5)
+    box(ax, 0.265, 0.395, 0.225, 0.135, "在模型里推演\n" + r"$H$ 步逐帧累加",
+        fc="white", ec=PURPLE, fs=8.5)
+    box(ax, 0.265, 0.175, 0.225, 0.135, "按累计奖励排序\n保留前 " + r"$K$ 条",
+        fc="white", ec=ACCENT, fs=8.5)
+    box(ax, 0.575, 0.365, 0.215, 0.135, "重估均值与方差\n方差设下限",
+        fc="white", ec=ACCENT, fs=8.5)
+    box(ax, 0.575, 0.055, 0.215, 0.170, "执行均值序列的\n第一个动作\n得到新观测",
+        fc="#ECFDF5", ec=GREEN, fs=8.4)
+
+    arrow(ax, (0.214, 0.752), (0.260, 0.706), color=NAVY, lw=1.1)
+    arrow(ax, (0.214, 0.532), (0.260, 0.648), color=NAVY, lw=1.1)
+    arrow(ax, (0.377, 0.611), (0.377, 0.536), color=PURPLE, lw=1.1)
+    arrow(ax, (0.377, 0.391), (0.377, 0.316), color=PURPLE, lw=1.1)
+    arrow(ax, (0.494, 0.252), (0.570, 0.398), color=ACCENT, lw=1.1)
+    arrow(ax, (0.682, 0.361), (0.682, 0.232), color=GREEN, lw=1.1)
+    curve_arrow(ax, [(0.682, 0.505), (0.682, 0.845), (0.377, 0.845), (0.377, 0.757)],
+                color=GREEN, lw=1.1, ms=9)
+
+    label(ax, 0.530, 0.885, "未到轮数上限就带着新分布回到采样", fs=8.2, color=GREEN)
+    label(ax, 0.700, 0.295, "轮数到上限", fs=8.2, color=GREEN, ha="left")
+    frame_note(ax, "单次决策推演 $N\\times$轮数$\\times H$ 步　每轮没有可复用的缓存",
+               x=0.50, y=0.045)
+    save(fig, "02", "fig02-04")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

@@ -4,7 +4,7 @@
 
 本册讲概率、表示与生成。
 
-共 10 章 · 88 页
+共  章 · 146 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v2-foundations.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

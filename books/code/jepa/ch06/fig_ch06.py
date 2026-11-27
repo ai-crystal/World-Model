@@ -99,6 +99,100 @@ def fig2():
     save(fig, "06", "fig06-02")
 
 
+def fig3():
+    """三种间隔采样方式的密度：均匀与对数均匀。"""
+    fig, ax = new(6.6, 3.0)
+    ax.set_xlim(0, 62)
+    ax.set_ylim(0, 0.32)
+    clean(ax, grid=False, spines=("left", "bottom"))
+
+    dmax = 60.0
+    d = np.linspace(1.0, dmax, 600)
+    uni = np.full_like(d, 1.0 / (dmax - 1.0))
+    logu = 1.0 / (d * np.log(dmax))
+
+    ax.plot(d, uni, color=BLUE, lw=1.8, label="均匀采样", zorder=3)
+    ax.plot(d, logu, color=ACCENT, lw=1.8, label="对数均匀采样", zorder=3)
+
+    for val, c in [(0.5 * (1 + dmax), BLUE), ((dmax - 1) / np.log(dmax), ACCENT)]:
+        ax.plot([val, val], [0, 0.245], color=c, lw=0.9, ls=(0, (4, 3)), zorder=2)
+        ax.scatter([val], [0.245], s=18, color=c, zorder=5, edgecolor="white", linewidth=0.7)
+
+    ax.text(33.4, 0.052, "均匀　平均间隔 30.5 秒", fontsize=8.2, color=BLUE, va="center")
+    ax.text(15.6, 0.088, "对数均匀　平均间隔 14.4 秒", fontsize=8.2, color=ACCENT, va="center")
+
+    ax.set_xlabel("片段间隔 Δ（秒，取 Δmax = 60）", fontsize=9)
+    ax.set_ylabel("概率密度", fontsize=9)
+    ax.set_yticks([0, 0.1, 0.2])
+    ax.set_xticks([1, 10, 20, 30, 40, 50, 60])
+    ax.legend(loc="upper left", bbox_to_anchor=(0.62, 0.99), fontsize=8.4,
+              handlelength=1.6, borderaxespad=0.2)
+    ax.text(0.015, 0.955, "按定义计算，非实测", transform=ax.transAxes, fontsize=7.8,
+            color=FAINT, va="top")
+    save(fig, "06", "fig06-03")
+
+
+def fig4():
+    """批大小与相关系数估计标准误。"""
+    fig, ax = new(6.4, 3.0)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    n = np.logspace(np.log10(64), np.log10(65536), 400)
+    se = 1.0 / np.sqrt(n - 3)
+    ax.plot(n, se, color=INK, lw=1.8, zorder=3)
+
+    marks = [(256, "256", (0.40, 3.4)), (2048, "2048", (0.34, 3.4)), (8192, "8192", (0.30, 3.4))]
+    for nn, lab, off in marks:
+        ss = 1.0 / np.sqrt(nn - 3.0)
+        ax.scatter([nn], [ss], s=34, color=ACCENT, zorder=5, edgecolor="white", linewidth=0.8)
+        ax.annotate("%s  SE≈%.3f" % (lab, ss), xy=(nn, ss),
+                    xytext=(nn * off[0], ss * off[1]), fontsize=8.0, color=ACCENT,
+                    ha="center", va="center",
+                    arrowprops=dict(arrowstyle="-", color=FAINT, lw=0.7,
+                                    shrinkA=3, shrinkB=3))
+
+    ax.set_xlabel("批大小 n", fontsize=9)
+    ax.set_ylabel("相关系数估计标准误", fontsize=9)
+    ax.set_xlim(64, 65536)
+    ax.set_ylim(0.004, 0.40)
+    ax.text(0.02, 0.06, "按 1/√(n−3) 计算，非实测", transform=ax.transAxes,
+            fontsize=7.8, color=FAINT, ha="left")
+    save(fig, "06", "fig06-04")
+
+
+def fig5():
+    """训练异常的分支判断。"""
+    fig, ax = canvas(7.2, 3.05)
+
+    rows = [(0.80, "第一层\n看曲线"), (0.55, "第二层\n看秩与直方图"), (0.28, "第三层\n动旋钮")]
+    for y, t_ in rows:
+        label(ax, 0.015, y, t_, fs=8.2, color=NAVY, weight="bold", ha="left", va="center")
+
+    cols = [0.350, 0.600, 0.850]
+    top = ["几百步内损失接近零", "损失长期平台", "损失大幅震荡"]
+    mid = ["目标分支有梯度\n或掩码未生效", "有效秩停在个位数", "投影直方图双峰"]
+    bot = ["切断目标梯度\n确认掩码生效", "降掩码比例\n检查 warmup", "加大批\n或降协方差项"]
+    ct = [PINK, GOLD, BLUE]
+
+    for x, t_, m_, b_, c_ in zip(cols, top, mid, bot, ct):
+        box(ax, x - 0.107, 0.752, 0.214, 0.102, t_, fc="white", ec=c_, fs=7.6, lw=1.0)
+        arrow(ax, (x, 0.748), (x, 0.640), color=FAINT, lw=1.0, shrinkA=2, shrinkB=2)
+        box(ax, x - 0.104, 0.505, 0.208, 0.098, m_, fc="#F9FAFB", ec=MUTED, fs=7.8)
+        arrow(ax, (x, 0.498), (x, 0.372), color=FAINT, lw=1.0, shrinkA=2, shrinkB=2)
+        box(ax, x - 0.104, 0.238, 0.208, 0.098, b_, fc="white", ec=c_, fs=7.8)
+
+    ax.plot([0.015, 0.965], [0.880, 0.880], color=GRID, lw=0.8)
+    ax.plot([0.015, 0.965], [0.628, 0.628], color=GRID, lw=0.8)
+    ax.plot([0.015, 0.965], [0.360, 0.360], color=GRID, lw=0.8)
+
+    save(fig, "06", "fig06-05")
+
+
 if __name__ == "__main__":
     fig1()
     fig2()
+    fig3()
+    fig4()
+    fig5()

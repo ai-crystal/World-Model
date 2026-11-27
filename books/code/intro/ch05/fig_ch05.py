@@ -99,10 +99,102 @@ def fig03():
 
     label(ax, 0.50, 0.10, "三条路可以叠加使用，代价分别是标注、显存与工程复杂度", fs=7.4,
           color=FAINT)
+    save(fig, "05", "fig05-05")
+
+
+def fig04():
+    fig, ax = canvas(6.9, 3.3)
+
+    steps = [
+        ("原始像素", "1280 × 720 × 3 × 120 帧", r"$3.3\times10^{8}$ 个数", "#F3F4F6", INK),
+        ("空间压缩 8 倍", "160 × 90 × 3 × 120 帧", r"$5.2\times10^{6}$ 个数", "#EFF4FF", BLUE),
+        ("时间压缩 4 倍", "160 × 90 × C × 30 步", r"$4.3\times10^{5}$ 个 token", "#FDF8F3", ACCENT),
+    ]
+    y = 0.700
+    for i, (t, sub, num, fc, ec) in enumerate(steps):
+        yy = y - i * 0.210
+        box(ax, 0.030, yy, 0.235, 0.150, "", fc=fc, ec=ec, lw=1.2)
+        label(ax, 0.1475, yy + 0.102, t, fs=8.4, color=ec)
+        label(ax, 0.1475, yy + 0.048, sub, fs=6.9, color=MUTED)
+        label(ax, 0.285, yy + 0.075, num, fs=7.6, color=INK, ha="left")
+        if i:
+            arrow(ax, (0.1475, yy + 0.212), (0.1475, yy + 0.156), color=FAINT, lw=1.0)
+
+    label(ax, 0.545, 0.865, "注意力两两相互作用数量", fs=8.4, color=INK, weight="bold", ha="left")
+    bars = [
+        ("全序列注意力", 1.9e11, PINK),
+        ("先空间后时间", 6.2e9, ACCENT),
+        ("空间、窗口与时间", 4.1e8, GREEN),
+    ]
+    bx, bw = 0.545, 0.320
+    for i, (t, v, c) in enumerate(bars):
+        yy = 0.680 - i * 0.190
+        label(ax, bx, yy + 0.078, t, fs=7.6, color=INK, ha="left")
+        ax.add_patch(Rectangle((bx, yy), bw * (v / 1.9e11) ** 0.5, 0.058,
+                               facecolor=c, alpha=0.30, edgecolor=c, lw=1.0, zorder=2))
+        label(ax, 0.985, yy + 0.028, f"{v:.1e}".replace("e+0", "e").replace("e+", "e"), fs=7.2,
+              color=c, ha="right")
+    label(ax, bx, 0.250, "横条按平方根缩放，否则小的看不见", fs=6.9, color=FAINT, ha="left")
+
+    label(ax, 0.030, 0.075, "每格都是同一段五秒 720p 片段；C 表示潜空间通道数", fs=7.2,
+          color=FAINT, ha="left")
     save(fig, "05", "fig05-03")
+
+
+def fig05():
+    fig, ax = canvas(6.8, 3.6)
+
+    tiers = [
+        (0.700, "第三层　逐帧动作", "按键、插杆，每一帧都有输入", "实时响应，要学因果", GREEN),
+        (0.430, "第二层　结构化条件", "首尾帧、相机内外参、深度", "要几何标注，最难做", ACCENT),
+        (0.160, "第一层　文本条件", "一句描述，生成对应画面", "粒度最粗，最容易做", BLUE),
+    ]
+    for yb, t, sub, note, c in tiers:
+        w = 0.300 + 0.150 * (yb - 0.160) / 0.540
+        box(ax, 0.055, yb, w, 0.165, "", fc="white", ec=c, lw=1.4)
+        label(ax, 0.055 + 0.020, yb + 0.112, t, fs=8.8, color=c, ha="left", weight="bold")
+        label(ax, 0.055 + 0.020, yb + 0.052, sub, fs=7.2, color=MUTED, ha="left")
+        label(ax, 0.985, yb + 0.082, note, fs=7.2, color=FAINT, ha="right")
+
+    arrow(ax, (0.235, 0.700), (0.235, 0.600), color=FAINT, lw=1.0, style="<|-|>", ms=7)
+    arrow(ax, (0.310, 0.430), (0.310, 0.330), color=FAINT, lw=1.0, style="<|-|>", ms=7)
+    label(ax, 0.055, 0.940, "越往上，难度与数据成本越高", fs=7.4, color=FAINT, ha="left")
+    label(ax, 0.055, 0.075, "三层并存，不是递进替代；一个系统往往同时接受文本、相机与动作三类条件",
+          fs=7.4, color=MUTED, ha="left")
+    save(fig, "05", "fig05-04")
+
+
+def fig06():
+    fig, axes = plt.subplots(1, 2, figsize=(6.9, 3.4))
+    fig.subplots_adjust(bottom=0.26, wspace=0.30)
+
+    dur = np.linspace(1, 20, 120)
+    for res, c, lab in ((720, BLUE, "720p"), (1080, ACCENT, "1080p")):
+        tokens = (res * 16 / 9) * res / 64 * 24 * dur / 4
+        axes[0].plot(dur, tokens / 1e5, color=c, lw=1.7, label=lab)
+    axes[0].set_xlabel("时长（秒）", fontsize=8.6, color=MUTED)
+    axes[0].set_ylabel("token 数（百万）", fontsize=8.6, color=MUTED)
+    axes[0].legend(loc="upper left", fontsize=7.6)
+    clean(axes[0], grid=True)
+
+    res = np.linspace(360, 1440, 120)
+    for sec, c, lab in ((5, BLUE, "5 秒"), (15, ACCENT, "15 秒")):
+        tokens = (res * 16 / 9) * res / 64 * 24 * sec / 4
+        axes[1].plot(res, tokens / 1e5, color=c, lw=1.7, label=lab)
+    axes[1].set_xlabel("短边分辨率（像素）", fontsize=8.6, color=MUTED)
+    axes[1].set_ylabel("token 数（百万）", fontsize=8.6, color=MUTED)
+    axes[1].legend(loc="upper left", fontsize=7.6)
+    clean(axes[1], grid=True)
+
+    fig.text(0.5, 0.025, "按 8×8 patch、时间四倍压缩、24 帧每秒估算，只表示趋势",
+             fontsize=7.2, color=FAINT, ha="center")
+    save(fig, "05", "fig05-06")
 
 
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()
+    fig06()

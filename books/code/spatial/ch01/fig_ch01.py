@@ -60,3 +60,94 @@ def fig02():
 
 fig01()
 fig02()
+
+
+def fig03():
+    """三项能力各自的判据：一张四列的卡片表。"""
+    fig, ax = canvas(7.2, 3.9)
+    c_in, c_met, c_fail = 0.250, 0.400, 0.720
+    ax.plot([0.020, 0.960], [0.905, 0.905], color=GRID, lw=1.0)
+    for x, t in ((0.020, "能力"), (c_in, "输入"), (c_met, "度量与判据"), (c_fail, "典型失败")):
+        label(ax, x, 0.930, t, fs=8.6, color=MUTED, ha="left", weight="bold")
+
+    rows = [
+        (0.610, ["理解三维结构"], BLUE, ["图像 视频", "扫描"],
+         ["深度 法向 位姿误差", "报 95 分位而非均值"], ["透明 反光", "薄结构 动态"]),
+        (0.360, ["生成可探索", "的世界"], TEAL, ["提示 图像", "布局"],
+         ["外推一致 回访一致", "轨迹可控"], ["走远重复", "回头不一致"]),
+        (0.110, ["在空间中行动"], ACCENT, ["观测", "目标"],
+         ["成功率 时间 干预率", "违规次数"], ["长序列 可变形", "接触任务"]),
+    ]
+    for y, name, c, inp, metric, fail in rows:
+        box(ax, 0.020, y, 0.205, 0.210, "", fc="white", ec=c, lw=1.0)
+        for k, line in enumerate(name):
+            off = 0.090 * (len(name) - 1 - 2 * k) / 2
+            label(ax, 0.1225, y + 0.105 + off, line, fs=8.8, color=c, weight="bold")
+        for k, line in enumerate(inp):
+            label(ax, c_in, y + 0.138 - 0.056 * k, line, fs=8.0, color=INK, ha="left")
+        for k, line in enumerate(metric):
+            label(ax, c_met, y + 0.138 - 0.056 * k, line, fs=8.0, color=INK, ha="left")
+        for k, line in enumerate(fail):
+            label(ax, c_fail, y + 0.138 - 0.056 * k, line, fs=8.0, color=MUTED, ha="left")
+
+    label(ax, 0.020, 0.035, "三张卡片的分数不能相加　它们的时间尺度从毫秒到小时", fs=8.2, color=FAINT, ha="left")
+    save(fig, "01", "fig01-03")
+
+
+def fig04():
+    """六个维度上语言到三维的迁移难易。"""
+    fig, ax = canvas(7.0, 3.85)
+    hdr = 0.885
+    label(ax, 0.030, hdr, "维度", fs=8.6, color=MUTED, ha="left", weight="bold")
+    label(ax, 0.215, hdr, "语言", fs=8.6, color=MUTED, ha="left", weight="bold")
+    label(ax, 0.430, hdr, "三维几何", fs=8.6, color=MUTED, ha="left", weight="bold")
+    label(ax, 0.650, hdr, "问题性质", fs=8.6, color=MUTED, ha="left", weight="bold")
+    ax.plot([0.030, 0.960], [0.862, 0.862], color=GRID, lw=1.0)
+
+    rows = [
+        ("监督落点", "逐位置标签", "全局约束", "结构问题", PINK),
+        ("词表", "离散 有限", "无天然词表", "结构问题", PINK),
+        ("数据来源", "人类已生产", "专门采集", "工程问题", GREEN),
+        ("单样本成本", "近乎零", "采集加标定", "工程问题", GREEN),
+        ("错误后果", "可以撤回", "物理不可逆", "结构问题", PINK),
+        ("组合方式", "句法", "刚体变换群", "部分可迁移", GOLD),
+    ]
+    y = 0.775
+    for dim, lg, sp, verdict, c in rows:
+        ax.add_patch(Rectangle((0.030, y - 0.012), 0.005, 0.084, facecolor=c,
+                               edgecolor="none", zorder=3))
+        label(ax, 0.045, y + 0.030, dim, fs=8.8, color=INK, ha="left")
+        label(ax, 0.215, y + 0.030, lg, fs=8.4, color=MUTED, ha="left")
+        label(ax, 0.430, y + 0.030, sp, fs=8.4, color=INK, ha="left")
+        label(ax, 0.650, y + 0.030, verdict, fs=8.2, color=c, ha="left", weight="bold")
+        y -= 0.128
+    ax.plot([0.030, 0.960], [0.078, 0.078], color=GRID, lw=0.9)
+    label(ax, 0.030, 0.040, "绿色两行靠钱和时间就能补　粉色三行是结构问题　金色一行取决于怎么用", fs=8.4, color=FAINT, ha="left")
+    save(fig, "01", "fig01-04")
+
+
+def fig05():
+    """评测的四个层次。"""
+    fig, ax = canvas(7.0, 3.8)
+    rows = [
+        (0.700, "像素层", "画质 相似度 时序平滑", "PSNR  SSIM  LPIPS  FID\nVBench 多维打分", BLUE),
+        (0.520, "几何层", "重投影一致 深度 位姿", "多视图一致性检查\nWorldScore 分维度打分", TEAL),
+        (0.340, "物理层", "常识 因果 场景刚性", "VideoPhy  PhysBench\nStrideWorld  SciWorldBench", GOLD),
+        (0.160, "任务层", "动作成功 干预 安全", "导入仿真跑策略\n真机长时试运行", ACCENT),
+    ]
+    for y, name, what, how, c in rows:
+        box(ax, 0.075, y, 0.885, 0.135, "", fc="white", ec="#E5E7EB", lw=0.9)
+        ax.add_patch(Rectangle((0.075, y), 0.010, 0.135, facecolor=c, edgecolor="none", zorder=4))
+        label(ax, 0.100, y + 0.0675, name, fs=9.2, color=c, ha="left", weight="bold")
+        label(ax, 0.235, y + 0.0675, what, fs=8.4, color=INK, ha="left")
+        label(ax, 0.545, y + 0.0675, how, fs=8.0, color=MUTED, ha="left")
+    for y0 in (0.700, 0.520, 0.340):
+        arrow(ax, (0.035, y0 - 0.006), (0.035, y0 - 0.170), color=FAINT, lw=1.0, ms=8)
+    label(ax, 0.014, 0.430, "代价与可信度同增", fs=8.2, color=FAINT, ha="center", rot=90)
+    label(ax, 0.075, 0.095, "层间不包含　上一层好推不出下一层好", fs=8.2, color=FAINT, ha="left")
+    save(fig, "01", "fig01-05")
+
+
+fig03()
+fig04()
+fig05()

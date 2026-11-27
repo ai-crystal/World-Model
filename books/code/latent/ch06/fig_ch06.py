@@ -95,7 +95,75 @@ def fig03():
     save(fig, "06", "fig06-03")
 
 
+def fig04():
+    fig, ax = canvas(7.4, 3.4)
+
+    label(ax, 0.215, 0.945, "一个节点里存的四样东西", fs=8.6, color=MUTED)
+    rows = [(0.660, r"潜状态 $\mathbf{s}$"),
+            (0.510, r"先验 $\mathbf{p}$（子动作上的分布）"),
+            (0.360, r"访问计数 $n$、累计价值 $w$"),
+            (0.210, r"入边奖励 $r$")]
+    for y, t in rows:
+        box(ax, 0.030, y, 0.370, 0.115, t, fc="white", ec=BLUE if "s" in t else INK, fs=7.8)
+    label(ax, 0.215, 0.140, r"$Q=w/n$ 不存，用时现算", fs=7.6, color=FAINT)
+    label(ax, 0.215, 0.075, "每条出边各存一份 $n,w,r$", fs=7.6, color=FAINT)
+
+    ax.plot([0.425, 0.425], [0.075, 0.800], color=GRID, lw=1.0)
+
+    label(ax, 0.700, 0.945, "一次回传：先加奖励，再折现", fs=8.6, color=MUTED)
+    ys = [0.790, 0.520, 0.250]
+    for i, y in enumerate(ys):
+        ax.add_patch(Ellipse((0.700, y), 0.150, 0.135, facecolor="#EFF4FF",
+                             edgecolor=BLUE, lw=1.1, zorder=4))
+        label(ax, 0.700, y, r"$\mathbf{s}^{%d}$" % i, fs=8.4, color=BLUE)
+        label(ax, 0.788, y, r"$n=%d$" % (8 - 3 * i), fs=7.0, color=MUTED, ha="left")
+    for i in range(2):
+        arrow(ax, (0.700, ys[i] - 0.072), (0.700, ys[i + 1] + 0.072), color=GREEN, lw=1.2, ms=8)
+        label(ax, 0.722, (ys[i] + ys[i + 1]) / 2, r"$\mathbf{a}^{%d}$" % (i + 1), fs=7.8,
+              color=GREEN, ha="left")
+        label(ax, 0.600, (ys[i] + ys[i + 1]) / 2, r"$r^{%d}$" % (i + 1), fs=7.8,
+              color=ACCENT, ha="right")
+
+    curve_arrow(ax, [(0.615, 0.235), (0.500, 0.235), (0.500, 0.805), (0.613, 0.805)],
+                color=PURPLE, lw=1.4, ms=9)
+    label(ax, 0.468, 0.520, "回传", fs=8.0, color=PURPLE, rot=90)
+
+    label(ax, 0.700, 0.130, r"$v\leftarrow r+\gamma v$　叶子处 $v$ 由预测函数给", fs=7.8, color=INK)
+    label(ax, 0.700, 0.062, "顺序写反会让五步以后的估值系统性偏低", fs=7.6, color=FAINT)
+    frame_note(ax, "示意　分支数与深度都做了简化", y=0.99)
+    save(fig, "06", "fig06-04")
+
+
+def fig05():
+    fig, ax = canvas(7.2, 3.2)
+
+    label(ax, 0.245, 0.945, "目标从哪来", fs=8.4, color=MUTED)
+    label(ax, 0.600, 0.945, "要学的东西", fs=8.4, color=MUTED)
+
+    rows = [(0.700, "环境", r"即时奖励 $u_t$", "奖励头", ACCENT),
+            (0.470, "搜索回传", r"$n$ 步价值 $z_t$", "价值头", PURPLE),
+            (0.240, "根节点访问分布", r"策略目标 $\pi_t$", "策略头", GREEN)]
+    for y, src, tgt, head, c in rows:
+        box(ax, 0.020, y, 0.180, 0.130, src, fc="white", ec=INK, fs=7.6)
+        box(ax, 0.235, y, 0.215, 0.130, tgt, fc="#FCFCFD", ec=c, fs=7.6)
+        box(ax, 0.485, y, 0.150, 0.130, head, fc="white", ec=c, fs=7.6)
+        arrow(ax, (0.202, y + 0.065), (0.232, y + 0.065), color=MUTED, lw=1.0, ms=7)
+        arrow(ax, (0.452, y + 0.065), (0.482, y + 0.065), color=c, lw=1.0, ms=7)
+
+    box(ax, 0.680, 0.200, 0.170, 0.660, "三项\n损失", fc="#FDF2F8", ec=PINK, fs=8.0)
+    for y in (0.765, 0.535, 0.305):
+        arrow(ax, (0.637, y), (0.677, y), color=FAINT, lw=1.0, ms=7)
+
+    label(ax, 0.765, 0.130, "没有任何一项经过解码器", fs=7.8, color=PINK)
+    label(ax, 0.360, 0.150, "三份目标里", fs=7.4, color=FAINT)
+    label(ax, 0.360, 0.100, "没有一份来自固定网络", fs=7.4, color=FAINT)
+    frame_note(ax, "示意　搜索这一侧的梯度在目标处断开", y=0.99)
+    save(fig, "06", "fig06-05")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

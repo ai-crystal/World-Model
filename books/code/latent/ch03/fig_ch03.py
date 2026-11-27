@@ -108,6 +108,83 @@ def fig03():
           fs=7.6, color=MUTED)
     label(ax, 0.745, 0.130, "代价　只适用于连续分布", fs=7.6, color=MUTED)
     frame_note(ax, "两边的损失都是同一条推演链上的回报目标", y=0.02)
+    save(fig, "03", "fig03-04")
+
+
+def fig04():
+    """想象梯度能走到哪里，三处必须截断的边。"""
+    fig, ax = canvas(7.2, 3.5)
+
+    rows = [
+        (r"$\lambda$-回报 $V^{\lambda}_t$", "价值头的目标",
+         "截断目标　否则网络\n自己吞自己的输出", True),
+        ("价值损失的回传", "循环单元与先验",
+         "冻结模型参数　否则\n策略会改写世界模型", True),
+        (r"优势 $A_t$", "策略参数的梯度",
+         "截断优势　否则策略\n去推基线而不是改动作", True),
+        ("想象里的奖励", "世界模型的参数",
+         "这条路根本不存在\n模型只从真实数据里学", False),
+    ]
+
+    ys = [0.795, 0.605, 0.415, 0.225]
+    for (src, dst, note, blocked), y in zip(rows, ys):
+        box(ax, 0.030, y - 0.070, 0.205, 0.140, src, fc="white", ec=NAVY, fs=8.4)
+        box(ax, 0.305, y - 0.070, 0.205, 0.140, dst, fc="white", ec=GREEN, fs=8.4)
+        if blocked:
+            arrow(ax, (0.238, y), (0.300, y), color=MUTED, lw=1.1)
+            ax.plot([0.269], [y], marker="x", ms=9, mew=2.2, color=PINK, zorder=9)
+        else:
+            ax.plot([0.238, 0.300], [y, y], color=FAINT, lw=1.0,
+                    ls=(0, (3, 3)), zorder=2)
+            ax.plot([0.269], [y], marker="x", ms=9, mew=2.2, color=FAINT, zorder=9)
+        label(ax, 0.535, y, note, fs=8.2, color=PINK if blocked else MUTED, ha="left")
+
+    ax.plot([0.022, 0.022], [0.545, 0.865], color=NAVY, lw=1.0, zorder=1)
+    ax.plot([0.022, 0.030], [0.865, 0.865], color=NAVY, lw=1.0, zorder=1)
+    ax.plot([0.022, 0.030], [0.545, 0.545], color=NAVY, lw=1.0, zorder=1)
+    label(ax, 0.014, 0.705, "行为", fs=8.2, color=NAVY, rot=90, ha="center")
+    ax.plot([0.022, 0.022], [0.185, 0.295], color=MUTED, lw=1.0, zorder=1)
+    label(ax, 0.014, 0.240, "模型", fs=8.2, color=MUTED, rot=90, ha="center")
+
+    label(ax, 0.500, 0.955, "想象梯度只更新策略与价值　世界模型只从真实序列里学",
+          fs=8.8, color=INK)
+    frame_note(ax, "红叉为必须存在的停止梯度　灰叉为本来就不该有的边", y=0.030)
+    save(fig, "03", "fig03-05")
+
+
+def fig05():
+    """λ 两端的偏差与方差。"""
+    import numpy as np
+    fig, ax = new(6.5, 3.2)
+    clean(ax, grid=True)
+    ax.set_xlim(0, 1); ax.set_ylim(0, 1.08)
+
+    lam = np.linspace(0.001, 1.0, 300)
+    var = 1.55 * lam ** 1.6
+    bias = 0.95 * (1 - lam) ** 2.2
+    ax.plot(lam, var, color=BLUE, lw=1.7, label="方差")
+    ax.plot(lam, bias, color=ACCENT, lw=1.7, ls=(0, (5, 3)), label="偏差")
+
+    ax.axvline(0.95, color=FAINT, lw=0.9, ls=(0, (2, 3)), zorder=1)
+    ax.text(0.93, 1.03, r"$\lambda=0.95$", fontsize=9, color=MUTED,
+            ha="right", va="top")
+    ax.plot([0.95], [1.55 * 0.95 ** 1.6], marker="o", ms=4.4, color=BLUE, zorder=6)
+    ax.plot([0.95], [0.95 * 0.05 ** 2.2], marker="o", ms=4.4, color=ACCENT, zorder=6)
+
+    ax.text(0.05, 0.12, "只看一步自举\n方差小而偏差大", fontsize=7.9, color=MUTED,
+            ha="left", va="bottom")
+    ax.text(0.44, 0.70, r"$\lambda=0.95$ 偏在长回报一侧" + "\n" + "用更大的方差换更小的偏差",
+            fontsize=8.2, color=INK, ha="center", va="center")
+
+    ax.set_xlabel(r"$\lambda$", fontsize=9.8)
+    ax.set_ylabel("相对大小", fontsize=9.6)
+    ax.set_xticks([0, 0.25, 0.5, 0.75, 1.0])
+    ax.set_yticks([])
+    ax.set_axisbelow(True)
+    ax.legend(loc="upper left", fontsize=8.8, handlelength=1.6,
+              bbox_to_anchor=(0.02, 1.02))
+    ax.text(0.30, 0.02, "示意　曲线仅表示趋势", fontsize=8.0, color=FAINT,
+            ha="left", va="bottom", transform=ax.transAxes)
     save(fig, "03", "fig03-03")
 
 
@@ -115,3 +192,5 @@ if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

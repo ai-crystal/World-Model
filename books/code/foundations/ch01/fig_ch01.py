@@ -86,5 +86,97 @@ def fig02():
     save(fig, "01", "fig01-02")
 
 
+def fig03():
+    """1.9 节信念递推的三步数值：先验与后验。"""
+    fig, ax = plt.subplots(figsize=(6.2, 3.4))
+    steps = ["第 1 帧\n观测 大", "第 2 帧\n观测 大", "第 3 帧\n观测 小"]
+    prior = [0.450, 0.650, 0.726]
+    post = [0.786, 0.893, 0.248]
+    x = np.arange(3)
+    w = 0.30
+    ax.bar(x - w / 2 - 0.02, prior, width=w, color="#FBE3C8", edgecolor=ACCENT,
+           linewidth=0.9, label="先验（预测之后）", zorder=3)
+    ax.bar(x + w / 2 + 0.02, post, width=w, color="#C97B3C", edgecolor="#6B3410",
+           linewidth=0.9, label="后验（校正之后）", zorder=3)
+    for xi, pv, qv in zip(x, prior, post):
+        ax.text(xi - w / 2 - 0.02, pv - 0.024, f"{pv:.3f}", ha="center", va="top",
+                fontsize=8.4, color="#7A3E0C")
+        ax.text(xi + w / 2 + 0.02, qv + 0.022, f"{qv:.3f}", ha="center", va="bottom",
+                fontsize=8.4, color="#6B3410")
+    ax.axhline(0.5, color=MUTED, lw=1.0, ls="--", zorder=2)
+    ax.axhline(1 / 3, color=BLUE, lw=1.0, ls=":", zorder=2)
+    ax.text(-0.75, 0.512, "初始 0.5", fontsize=8.0, color=MUTED, va="bottom", ha="left")
+    ax.text(-0.75, 0.318, "不动点 1/3", fontsize=8.0, color=BLUE, va="top", ha="left")
+    ax.set_xticks(x)
+    ax.set_xticklabels(steps)
+    ax.set_ylim(0, 1.0)
+    ax.set_xlim(-0.80, 2.55)
+    ax.set_ylabel("后验概率 P(在动)")
+    clean(ax, grid=True)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2, fontsize=8.6,
+              handlelength=1.3, columnspacing=1.8)
+    plt.tight_layout()
+    save(fig, "01", "fig01-03")
+
+
+def fig04():
+    """1.10 节式 (1.12)：速度估计精度随堆叠帧数变化。"""
+    fig, ax = plt.subplots(figsize=(6.4, 3.5))
+    k = np.arange(2, 17)
+    delta = 0.033
+    for sig, c, lab in ((0.001, GREEN, r"$\sigma=1$ 毫米"),
+                        (0.002, ACCENT, r"$\sigma=2$ 毫米"),
+                        (0.004, PINK, r"$\sigma=4$ 毫米")):
+        sv = np.sqrt(2) * sig / ((k - 1) * delta)
+        ax.semilogy(k, sv, marker="o", ms=3.4, lw=1.4, color=c, label=lab)
+    ax.axhline(0.02, color=MUTED, lw=1.0, ls="--")
+    ax.text(16.3, 0.021, "目标精度 0.02", fontsize=8.2, color=MUTED, ha="right", va="bottom")
+    ax.axhline(0.2, color=SLATE, lw=1.0, ls=":")
+    ax.text(16.3, 0.212, "方块运动速度 0.2", fontsize=8.2, color=SLATE, ha="right", va="bottom")
+    ax.set_xlabel("堆叠帧数 $k$")
+    ax.set_ylabel(r"速度估计标准差 $\sigma_v$ （米每秒）")
+    ax.set_xlim(1.6, 16.4)
+    ax.set_xticks([2, 4, 6, 8, 10, 12, 14, 16])
+    clean(ax, grid=True)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=3, fontsize=8.6,
+              handlelength=1.6, columnspacing=1.6)
+    ax.text(0.015, 0.035, "按式 (1.12) 计算，帧间隔 33 毫秒", transform=ax.transAxes,
+            fontsize=7.8, color=FAINT, ha="left", va="bottom")
+    plt.tight_layout()
+    save(fig, "01", "fig01-04")
+
+
+def fig05():
+    """1.10 节末尾：有限窗与指数衰减两种记忆权重。"""
+    fig, axes = plt.subplots(2, 1, figsize=(6.4, 3.7), sharex=True)
+    n = 16
+    j = np.arange(n)
+    w_rect = np.where(j < 4, 0.25, 0.0)
+    axes[0].bar(j, w_rect, width=0.62, color="#F3D4B4", edgecolor=ACCENT, linewidth=0.8)
+    axes[0].text(0.4, 0.30, r"堆叠 $k=4$ 帧：窗内等权，窗外直接断掉", fontsize=8.8,
+                 color=ACCENT, ha="left", va="bottom")
+    axes[0].set_ylim(0, 0.40)
+    axes[0].set_ylabel("权重", fontsize=9)
+
+    f = 0.9
+    w_exp = (1 - f) * f ** j
+    axes[1].bar(j, w_exp, width=0.62, color="#C7D2FE", edgecolor=PURPLE, linewidth=0.7)
+    axes[1].text(6.6, 0.088, r"遗忘门 $f=0.9$：越旧越轻，但尾巴不断", fontsize=8.8,
+                 color=PURPLE, ha="left", va="top")
+    axes[1].set_ylim(0, 0.115)
+    axes[1].set_ylabel("权重", fontsize=9)
+    axes[1].set_xlabel("往回看的步数")
+
+    for ax in axes:
+        clean(ax, grid=True)
+    axes[1].set_xticks(range(0, 16, 2))
+    plt.tight_layout()
+    save(fig, "01", "fig01-05")
+
+
 fig01()
 fig02()
+fig03()
+fig04()
+fig05()
+

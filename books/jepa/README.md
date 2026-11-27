@@ -4,7 +4,7 @@
 
 本册讲JEPA 与自监督世界模型。
 
-共 9 章 · 72 页
+共  章 · 127 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v5-jepa.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

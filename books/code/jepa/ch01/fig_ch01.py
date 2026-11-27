@@ -159,10 +159,96 @@ def fig3():
     label(ax, 0.700, 0.098, "执行动作", fs=7.8, color=BLUE, ha="left")
 
     frame_note(ax, "依据 2022 年立场文件的分层提案绘制", x=0.988, y=0.010)
+    save(fig, "01", "fig01-05")
+
+
+def fig4():
+    fig, ax = new(6.6, 3.5)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 1.12)
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    x = np.linspace(0, 10, 300)
+    floor = 0.46
+    reducible = 0.62 * np.exp(-x / 2.3) + 0.03
+    total = floor + reducible
+
+    ax.fill_between(x, 0, floor, color=ACCENT, alpha=0.14, zorder=1)
+    ax.fill_between(x, floor, total, color=BLUE, alpha=0.11, zorder=1)
+    ax.plot(x, total, color=BLUE, lw=1.9, zorder=4, label="总误差")
+    ax.plot(x, np.full_like(x, floor), color=ACCENT, lw=1.3,
+            ls=(0, (4, 3)), zorder=3, label="条件方差给出的地板")
+    ax.plot(x, reducible, color=MUTED, lw=1.0,
+            ls=(0, (1.5, 2.5)), zorder=3, label="可约部分")
+
+    ax.text(2.30, 0.11, "地板　换更大模型也降不下去", color=ACCENT, fontsize=8.8,
+            ha="center", va="center")
+    ax.annotate("容量增加，这一块收缩", xy=(1.15, 0.84), xytext=(2.05, 1.02),
+                fontsize=8.6, color=BLUE,
+                arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0.9,
+                                shrinkA=3, shrinkB=3))
+    ax.annotate("残余可约误差", xy=(7.05, 0.495), xytext=(5.55, 0.63),
+                fontsize=8.0, color=MUTED, ha="left", va="center",
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.7,
+                                shrinkA=3, shrinkB=3))
+
+    ax.set_xlabel("模型容量（参数量，对数尺度）")
+    ax.set_ylabel("期望损失")
+    ax.set_xticks([0, 2, 4, 6, 8, 10])
+    ax.set_xticklabels([r"$10^6$", r"$10^7$", r"$10^8$", r"$10^9$", r"$10^{10}$", r"$10^{11}$"])
+    ax.set_yticks([0, 0.25, 0.50, 0.75, 1.0])
+    ax.legend(loc="upper right", bbox_to_anchor=(0.995, 0.995), handlelength=1.8)
+    frame_note(ax, "示意，纵轴为归一化值", x=9.9, y=0.055)
     save(fig, "01", "fig01-03")
+
+
+def fig5():
+    fig, ax = new(6.8, 3.3)
+    ax.set_xlim(0, 10)
+    ax.set_ylim(0, 5.2)
+    clean(ax, grid=True, spines=("bottom",))
+    ax.set_yticks([])
+
+    items = [
+        ("1080p 原始一帧", 4.98e7, ACCENT, ""),
+        ("H.264 码流一帧", 1.7e5, GOLD, "少 300 倍"),
+        ("768 维半精度嵌入", 1.23e4, BLUE, "少 4000 倍"),
+        ("一句场景描述", 1.0e3, TEAL, "少 5 万倍"),
+        ("杯子状态十个量", 80, GREEN, "少 60 万倍"),
+    ]
+    ys = np.arange(len(items))[::-1]
+    for y, (name, v, c, note) in zip(ys, items):
+        ax.barh(y + 0.34, np.log10(v), height=0.42, color=c, alpha=0.20,
+                edgecolor="none", zorder=2)
+        ax.barh(y + 0.34, np.log10(v), height=0.10, color=c, alpha=0.95,
+                edgecolor="none", zorder=3)
+        ax.text(np.log10(v) + 0.12, y + 0.34, _bit_label(v), fontsize=8.4,
+                color=c, va="center", ha="left", zorder=5)
+        ax.text(0.06, y + 0.72, name, fontsize=8.8, color=INK, va="bottom", ha="left", zorder=5)
+        if note:
+            ax.text(3.05, y + 0.72, note, fontsize=8.0, color=FAINT, va="bottom", ha="left", zorder=5)
+
+    ax.set_xticks([0, 1, 2, 3, 4, 5, 6, 7, 8])
+    ax.set_xticklabels([r"$1$", r"$10$", r"$10^2$", r"$10^3$", r"$10^4$", r"$10^5$",
+                        r"$10^6$", r"$10^7$", r"$10^8$"])
+    ax.set_xlabel("每帧（或每个状态）携载的比特数，对数尺度")
+    ax.set_xlim(0, 9.6)
+
+    frame_note(ax, "按 8 位每通道、16 位每嵌入维度估算，像素为 1920×1080 三通道", x=9.55, y=4.62)
+    save(fig, "01", "fig01-04")
+
+
+def _bit_label(v):
+    if v >= 1e6:
+        return f"{v / 1e6:.1f} Mbit"
+    if v >= 1e3:
+        return f"{v / 1e3:.0f} kbit"
+    return f"{v:.0f} bit"
 
 
 if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig4()
+    fig5()

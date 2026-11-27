@@ -97,7 +97,120 @@ def fig03():
     save(fig, "08", "fig08-03")
 
 
+def fig04():
+    fig, ax = canvas(7.6, 3.2)
+    rng = np.random.default_rng(7)
+
+    label(ax, 0.160, 0.955, "① 在均值周围采样", fs=8.4, color=MUTED)
+    ax.add_patch(Rectangle((0.030, 0.230), 0.265, 0.640, facecolor="#FCFCFD",
+                           edgecolor=GRID, lw=0.9, zorder=1))
+    tt = np.linspace(0, 1, 6)
+    for i in range(7):
+        base = 0.540 + rng.normal(0, 0.010)
+        ax.plot(0.048 + 0.230 * tt, base + 0.085 * tt + rng.normal(0, 0.030, 6),
+                color=BLUE, lw=0.8, alpha=0.45, zorder=3)
+    ax.plot(0.048 + 0.230 * tt, 0.540 + 0.085 * tt, color=NAVY, lw=1.9, zorder=4)
+    label(ax, 0.160, 0.805, "均值来自策略", fs=7.4, color=NAVY)
+    label(ax, 0.160, 0.185, "时间步 →", fs=7.2, color=FAINT)
+
+    label(ax, 0.500, 0.955, "② 按回报的指数加权", fs=8.4, color=MUTED)
+    ws = np.array([0.04, 0.06, 0.09, 0.05, 0.26, 0.08, 0.32, 0.10])
+    ws = ws / ws.sum()
+    for i, w in enumerate(ws):
+        h = 0.52 * w / ws.max()
+        ax.add_patch(Rectangle((0.402 + i * 0.026, 0.330), 0.018, h,
+                               facecolor=ACCENT if w > 0.2 else FAINT,
+                               edgecolor="none", alpha=0.75, zorder=3))
+    ax.plot([0.395, 0.618], [0.330, 0.330], color=MUTED, lw=0.8, zorder=4)
+    label(ax, 0.500, 0.270, "候选按回报排序", fs=7.4, color=MUTED)
+    label(ax, 0.500, 0.140, r"$w_i\propto e^{J_i/\tau}$", fs=9.0, color=ACCENT)
+
+    label(ax, 0.830, 0.955, "③ 均值更新并收缩", fs=8.4, color=MUTED)
+    nn = np.linspace(0, 1, 40)
+    for k, al in enumerate([0.150, 0.085, 0.028]):
+        m = 0.520 + 0.120 * nn
+        ax.fill_between(0.735 + 0.195 * nn, m - al, m + al, color=PURPLE,
+                        alpha=0.10 + 0.05 * k, linewidth=0, zorder=2)
+        ax.plot(0.735 + 0.195 * nn, m, color=PURPLE, lw=1.0, alpha=0.55, zorder=3)
+    label(ax, 0.830, 0.395, "方差逐轮变小", fs=7.6, color=PURPLE)
+    label(ax, 0.830, 0.330, "候选收拢到一条窄带", fs=7.4, color=FAINT)
+
+    arrow(ax, (0.305, 0.540), (0.372, 0.540), color=FAINT, lw=1.1)
+    arrow(ax, (0.632, 0.540), (0.700, 0.540), color=FAINT, lw=1.1)
+    frame_note(ax, "示意　候选数与时间步都缩成七条", y=0.02)
+    save(fig, "08", "fig08-04")
+
+
+def fig05():
+    fig, ax = plt.subplots(figsize=(6.4, 2.9))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    H = np.arange(0, 22)
+    gamma, delta = 0.9, 1.0
+    for eps, c in [(0.040, BLUE), (0.050, ACCENT)]:
+        e = H * eps + gamma ** H * delta
+        ax.plot(H, e, color=c, lw=1.8, zorder=3)
+        k = int(np.argmin(e))
+        ax.scatter([H[k]], [e[k]], s=44, color=c, edgecolor="white", lw=1.0, zorder=5)
+        ax.text(0.4, 0.0, "", fontsize=7.8)
+
+    ax.text(6.0, 0.905, r"$\varepsilon=0.050$", fontsize=7.8, color=ACCENT, ha="left")
+    ax.text(10.2, 0.665, r"$\varepsilon=0.040$", fontsize=7.8, color=BLUE, ha="left")
+
+    e0 = H * 0.040 + gamma ** H * delta
+    k0 = int(np.argmin(e0))
+    ax.annotate(r"$H\star=%d$" % H[k0], xy=(H[k0], e0[k0]),
+                xytext=(9.6, 0.545), fontsize=8.2, color=BLUE,
+                arrowprops=dict(arrowstyle="-|>", color=BLUE, lw=0.9,
+                                shrinkA=3, shrinkB=5))
+
+    ax.plot(H, gamma ** H * delta, color=FAINT, lw=1.0, ls=(0, (4, 3)), zorder=2)
+    ax.plot(H, H * 0.040, color=FAINT, lw=1.0, ls=(0, (1, 2)), zorder=2)
+    ax.text(4.2, 0.52, r"$\gamma^H\delta$", fontsize=7.8, color=FAINT)
+    ax.text(14.0, 0.115, r"$H\varepsilon$", fontsize=7.8, color=FAINT)
+
+    ax.set_xlabel(r"规划视野 $H$", fontsize=8.6, color=MUTED)
+    ax.set_ylabel("总误差（示意）", fontsize=8.6, color=MUTED)
+    ax.set_xlim(0, 21)
+    ax.set_ylim(0, 1.10)
+    save(fig, "08", "fig08-05")
+
+
+def fig06():
+    fig, ax = plt.subplots(figsize=(6.2, 2.9))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    params = np.array([1, 5, 19, 48, 317])
+    withp = 0.55 + 0.090 * np.log10(params + 1)
+    nop = 0.20 + 0.200 * np.log10(params + 1)
+    ax.plot(params, withp, color=PURPLE, lw=1.8, marker="o", ms=4.2, zorder=4)
+    ax.plot(params, nop, color=ACCENT, lw=1.8, marker="s", ms=4.2, zorder=4)
+    ax.set_xscale("log")
+    ax.set_xlabel("参数量（百万）", fontsize=8.6, color=MUTED)
+    ax.set_ylabel("归一化回报（示意）", fontsize=8.6, color=MUTED)
+    ax.set_xticks(params)
+    ax.set_xticklabels(["%d" % p for p in params])
+    ax.set_yticks([])
+    ax.set_ylim(0, 0.90)
+    ax.set_xlim(0.75, 620)
+    ax.legend([Line2D([], [], color=PURPLE, lw=1.8, marker="o", ms=4),
+               Line2D([], [], color=ACCENT, lw=1.8, marker="s", ms=4)],
+              ["带规划", "不带规划"], loc="lower right", fontsize=8.0)
+
+    ax.annotate("", xy=(1.0, withp[0] - 0.015), xytext=(1.0, nop[0] + 0.015),
+                arrowprops=dict(arrowstyle="<|-|>", color=MUTED, lw=0.9))
+    ax.text(1.12, 0.415, "差距大", fontsize=7.6, color=MUTED, ha="left")
+
+    ax.annotate("", xy=(317, withp[-1] - 0.012), xytext=(317, nop[-1] + 0.012),
+                arrowprops=dict(arrowstyle="<|-|>", color=GREEN, lw=0.9))
+    ax.text(285, 0.700, "差距收窄", fontsize=7.6, color=GREEN, ha="right")
+    save(fig, "08", "fig08-06")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()
+    fig06()

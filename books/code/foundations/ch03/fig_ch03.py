@@ -112,6 +112,98 @@ def fig03():
     save(fig, "03", "fig03-03")
 
 
+def fig04():
+    """3.8 节：ELBO 两条推导路径。"""
+    fig, ax = canvas(7.2, 4.1)
+    left = ["起点 $\\mathrm{KL}(q\\,\\|\\,p(\\mathbf{z}\\mid\\mathbf{x}))$",
+            "按贝叶斯展开\n后验 $=$ 联合 $-$ 边际",
+            "把 $\\log p(\\mathbf{x})$ 提出来",
+            "得到等式\n$\\log p(\\mathbf{x}) = \\mathrm{ELBO} + \\mathrm{KL}$"]
+    right = ["起点 $\\log\\int p(\\mathbf{x},\\mathbf{z})\\,\\mathrm{d}\\mathbf{z}$",
+             "乘 $q/q$ 写成期望",
+             "对凹函数用\nJensen 不等式",
+             "得到不等式\n$\\log p(\\mathbf{x}) \\geq \\mathrm{ELBO}$"]
+    for i, (l, r) in enumerate(zip(left, right)):
+        y = 0.80 - i * 0.205
+        box(ax, 0.03, y - 0.072, 0.37, 0.144, l, fc="#FDF2E9" if i < 3 else "#FBE3C8",
+            ec=ACCENT, fs=7.8, lw=1.0)
+        box(ax, 0.60, y - 0.072, 0.37, 0.144, r, fc="#EFF4FF" if i < 3 else "#DBE4FB",
+            ec=BLUE, fs=7.8, lw=1.0)
+        if i:
+            arrow(ax, (0.215, y + 0.148), (0.215, y + 0.078), color=FAINT, lw=1.0)
+            arrow(ax, (0.785, y + 0.148), (0.785, y + 0.078), color=FAINT, lw=1.0)
+    label(ax, 0.215, 0.955, "路径一  等式分解", fs=9.0, color=ACCENT, weight="bold")
+    label(ax, 0.785, 0.955, "路径二  不等式", fs=9.0, color=BLUE, weight="bold")
+    arrow(ax, (0.205, 0.015), (0.60, 0.015), color=MUTED, lw=1.0, style="<|-|>")
+    label(ax, 0.402, -0.035, "同一个 ELBO", fs=8.2, color=MUTED)
+    frame_note(ax, "左路给出差距项，右路给出取等条件", 0.99, -0.085)
+    save(fig, "03", "fig03-04")
+
+
+def fig05():
+    """3.9 节：两种梯度估计的方差随后验宽度变化。"""
+    fig, ax = plt.subplots(figsize=(6.2, 3.5))
+    s = np.linspace(0.05, 1.0, 300)
+    mu = 1.0
+    v_mu = (mu ** 2 + 3) / s ** 2 - 1
+    v_sd = (2 * mu ** 2 + 10 * s ** 2) / s ** 2
+    ax.semilogy(s, v_mu, color=ACCENT, lw=1.7, label="打号估计 均值方向")
+    ax.semilogy(s, v_sd, color=PINK, lw=1.7, ls="--", label="打号估计 方差方向")
+    ax.axhline(1.0, color=GREEN, lw=1.5, label="重参数化 方差方向")
+    ax.scatter([0.1], [(1 + 3) / 0.01 - 1], s=26, color=ACCENT, zorder=6)
+    ax.annotate("$\\sigma=0.1$ 时方差 399", xy=(0.1, 399), xytext=(0.20, 700),
+                fontsize=8.2, color=ACCENT,
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=2,
+                                shrinkB=4, mutation_scale=7))
+    ax.text(0.03, 0.06, "重参数化在均值方向方差为 0\n在方差方向为 1", transform=ax.transAxes,
+            fontsize=8.0, color=GREEN, ha="left", va="bottom")
+    ax.text(0.97, 0.94, "按式 (3.19) 与式 (3.20) 计算，取 μ = 1", transform=ax.transAxes,
+            fontsize=7.8, color=FAINT, ha="right", va="top")
+    ax.set_xlabel(r"后验标准差 $\sigma$")
+    ax.set_ylabel("梯度估计的方差")
+    ax.set_xlim(0.04, 1.02)
+    ax.set_ylim(0.6, 2000)
+    clean(ax, grid=True)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.27), ncol=3, fontsize=8.2,
+              handlelength=1.6, columnspacing=1.4)
+    plt.tight_layout()
+    save(fig, "03", "fig03-05")
+
+
+def fig06():
+    """3.10 节：β 对最优后验的收缩作用。"""
+    fig, axes = plt.subplots(1, 2, figsize=(7.0, 3.1))
+    b = np.logspace(-1.5, 1.7, 300)
+    ax = axes[0]
+    ax.semilogx(b, 1 / (1 + b), color=ACCENT, lw=1.7)
+    ax.axvline(1.0, color=MUTED, lw=0.9, ls=":")
+    ax.text(1.12, 0.82, r"$\beta=1$", fontsize=8.2, color=MUTED, ha="left")
+    ax.set_xlabel(r"$\beta$")
+    ax.set_ylabel(r"收缩系数 $1/(1+\beta)$")
+    ax.set_ylim(0, 1.02)
+    ax.text(0.03, 0.12, r"$\mu^\star=x/(1+\beta)$", transform=ax.transAxes, fontsize=9,
+            color=ACCENT, ha="left", va="bottom")
+    clean(ax, grid=True)
+
+    ax = axes[1]
+    ax.semilogx(b, b / (1 + b), color=PURPLE, lw=1.7)
+    ax.axvline(1.0, color=MUTED, lw=0.9, ls=":")
+    ax.axhline(1.0, color=FAINT, lw=0.9, ls="--")
+    ax.set_xlabel(r"$\beta$")
+    ax.set_ylabel(r"后验方差 $\sigma^{2\star}$")
+    ax.set_ylim(0, 1.06)
+    ax.text(0.03, 0.80, r"$\sigma^{2\star}=\beta/(1+\beta)$", transform=ax.transAxes,
+            fontsize=9, color=PURPLE, ha="left", va="top")
+    ax.text(0.97, 0.04, "上界为先验方差 1", transform=ax.transAxes, fontsize=7.8,
+            color=MUTED, ha="right", va="bottom")
+    clean(ax, grid=True)
+    plt.tight_layout()
+    save(fig, "03", "fig03-06")
+
+
 fig01()
 fig02()
 fig03()
+fig04()
+fig05()
+fig06()

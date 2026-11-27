@@ -128,6 +128,68 @@ def fig2():
     save(fig, "02", "fig02-02")
 
 
+def fig3():
+    fig, ax = canvas(7.2, 3.5)
+    rows = ["SimCLR", "MoCo", "BYOL", "SimSiam", "VICReg", "I-JEPA"]
+    cols = ["负样本", "目标编码器", "停止梯度", "额外正则", "预测器", "解码器"]
+    # 0 = 无，1 = 有，0.5 = 部分
+    M = [
+        [1, 0, 0, 0, 0, 0],
+        [1, 1, 1, 0, 0, 0],
+        [0, 1, 1, 0, 1, 0],
+        [0, 0, 1, 0, 1, 0],
+        [0, 0, 1, 1, 1, 0],
+        [0, 1, 1, 0, 1, 0],
+    ]
+    x0, y0 = 0.215, 0.115
+    cw, ch = 0.125, 0.108
+    for j, c in enumerate(cols):
+        label(ax, x0 + cw * (j + 0.5), y0 + ch * len(rows) + 0.045, c, fs=8.4,
+              color=MUTED, rot=0)
+    for i, r in enumerate(rows):
+        yy = y0 + ch * (len(rows) - 1 - i)
+        label(ax, x0 - 0.018, yy + ch / 2, r, fs=8.8, color=INK, ha="right")
+        for j in range(len(cols)):
+            v = M[i][j]
+            fc = "#E8EDF7" if v == 1 else ("#F5F3EF" if v == 0 else "#EFEAF7")
+            ec = BLUE if v == 1 else (GRID if v == 0 else PURPLE)
+            ax.add_patch(Rectangle((x0 + cw * j, yy), cw * 0.88, ch * 0.82,
+                                   facecolor=fc, edgecolor=ec, lw=0.9, zorder=2))
+            if v == 1:
+                label(ax, x0 + cw * (j + 0.44), yy + ch * 0.41, "有", fs=8.0, color=BLUE)
+            else:
+                label(ax, x0 + cw * (j + 0.44), yy + ch * 0.41, "无", fs=8.0, color=FAINT)
+    frame_note(ax, "表中的“有”指该结构性元件存在，与具体实现细节无关", x=0.985, y=0.015)
+    save(fig, "02", "fig02-03")
+
+
+def fig4():
+    fig, ax = new(6.6, 3.3)
+    taus = np.linspace(0.95, 0.9995, 500)
+    lag = taus / (1 - taus)
+    ax.set_xlim(0.95, 0.9995)
+    ax.set_ylim(0, 1150)
+    clean(ax, grid=True, spines=("left", "bottom"))
+    ax.plot(taus, lag, color=BLUE, lw=1.9, zorder=3)
+    marks = [(0.99, "0.99", 99, ACCENT, -0.0018, 175, "right"),
+             (0.996, "0.996", 249, ACCENT, -0.0008, 120, "right"),
+             (0.999, "0.999", 999, ACCENT, -0.0016, 90, "right")]
+    for t, sx, v, c, dx, dy, ha in marks:
+        ax.plot([t], [v], "o", color=c, ms=5, zorder=5, mec="white", mew=0.8)
+        ax.plot([t, t], [0, v], color=c, lw=0.6, ls=(0, (3, 3)), alpha=0.7, zorder=2)
+        ax.plot([0.95, t], [v, v], color=c, lw=0.6, ls=(0, (3, 3)), alpha=0.7, zorder=2)
+        ax.text(t + dx, v + dy, "τ = %s　约 %d 步" % (sx, v), fontsize=8.4, color=c,
+                ha=ha, va="bottom", zorder=6)
+    ax.set_xlabel("动量系数 τ")
+    ax.set_ylabel("有效滞后步数  τ/(1-τ)")
+    ax.set_xticks([0.95, 0.96, 0.97, 0.98, 0.99, 0.995, 0.999])
+    ax.set_yticks([0, 250, 500, 750, 1000])
+    label(ax, 0.9508, 1105, "纵轴为历史权重的重心，非训练总步数", fs=7.8, color=FAINT, ha="left")
+    save(fig, "02", "fig02-04")
+
+
 if __name__ == "__main__":
     fig1()
     fig2()
+    fig3()
+    fig4()

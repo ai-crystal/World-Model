@@ -4,7 +4,7 @@
 
 本册讲机器如何想象未来。
 
-共 10 章 · 73 页
+共  章 · 139 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v1-intro.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

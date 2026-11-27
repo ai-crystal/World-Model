@@ -4,7 +4,7 @@
 
 本册讲在想象中训练与规划。
 
-共 10 章 · 83 页
+共  章 · 147 页
 
 [从第 1 章开始](chapters/ch01.md)　·　<a href="../../output/v3-latent.pdf" target="_blank" rel="noopener" data-router-ignore>下载本册 PDF</a>
 

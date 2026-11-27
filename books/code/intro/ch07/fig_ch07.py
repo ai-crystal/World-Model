@@ -128,6 +128,67 @@ def fig03():
     label(ax, 0.675, 0.560, "层间接口", fs=7.6, color=FAINT, ha="left")
     label(ax, 0.675, 0.515, "最难的部分", fs=7.6, color=FAINT, ha="left")
     ax.plot([0.645, 0.645], [0.165, 0.860], color="#E5E7EB", lw=0.8)
+    save(fig, "07", "fig07-05")
+
+
+def fig04():
+    """消费方与表示的对应关系。"""
+    fig, ax = canvas(7.2, 3.4)
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+
+    left = [("人眼观看", 0.80, BLUE), ("可微优化", 0.60, PURPLE),
+            ("物理计算", 0.40, GREEN), ("网络传输", 0.20, SLATE)]
+    right = [("点云", 0.86), ("体素", 0.68), ("网格", 0.50), ("隐式场", 0.32), ("高斯溅射", 0.14)]
+    for t, y, c in left:
+        box(ax, 0.035, y - 0.052, 0.175, 0.104, t, fc="white", ec=c, fs=8.4)
+    for t, y in right:
+        box(ax, 0.520, y - 0.046, 0.130, 0.092, t, fc="white", ec=INK, fs=8.4)
+
+    rmap = {t: y for t, y in right}
+    edges = [("人眼观看", "网格"), ("人眼观看", "高斯溅射"),
+             ("可微优化", "隐式场"), ("可微优化", "高斯溅射"),
+             ("物理计算", "网格"), ("物理计算", "体素"),
+             ("网络传输", "点云"), ("网络传输", "网格")]
+    lmap = {t: y for t, y, _ in left}
+    for a, b in edges:
+        arrow(ax, (0.214, lmap[a]), (0.516, rmap[b]), color="#D1D5DB", lw=1.0, ms=7, rad=0.05)
+
+    label(ax, 0.122, 0.955, "消费方", fs=8.0, color=MUTED)
+    label(ax, 0.585, 0.955, "表示", fs=8.0, color=MUTED)
+    ax.plot([0.700, 0.700], [0.10, 0.90], color=GRID, lw=0.9)
+
+    label(ax, 0.715, 0.86, "混用时的惯例", fs=7.8, color=ACCENT, ha="left", weight="bold")
+    label(ax, 0.715, 0.74, "以网格为权威", fs=7.8, color=INK, ha="left")
+    label(ax, 0.715, 0.67, "点云由它采样", fs=7.4, color=MUTED, ha="left")
+    label(ax, 0.715, 0.61, "高斯由它生成", fs=7.4, color=MUTED, ha="left")
+    label(ax, 0.715, 0.55, "其余表示只读", fs=7.4, color=MUTED, ha="left")
+    label(ax, 0.715, 0.44, "每次更新后配准", fs=7.4, color=MUTED, ha="left")
+    label(ax, 0.715, 0.38, "误差超限就重建", fs=7.4, color=MUTED, ha="left")
+    save(fig, "07", "fig07-04")
+
+
+def fig05():
+    """三条重建路线的成本与精度区段。位置为量级示意。"""
+    fig, ax = new(7.0, 3.4)
+    fig.subplots_adjust(left=0.10, right=0.97, top=0.90, bottom=0.17)
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(0.04, 1500)
+    ax.set_ylim(0.0007, 1.4)
+
+    bands = [("单目深度", 0.05, 0.2, 0.02, 0.6, BLUE, "反光 透明 细长结构"),
+             ("生成式重建", 4, 40, 0.008, 0.5, ACCENT, "侧面塌陷 尺度不可信"),
+             ("多视图几何", 60, 600, 0.002, 0.06, GREEN, "无纹理 重复纹理 弱基线")]
+    for name, x0, x1, y0, y1, c, note in bands:
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, facecolor=c, alpha=0.16,
+                               edgecolor=c, lw=1.0, zorder=2))
+        label(ax, np.sqrt(x0 * x1), y1 * 1.35, name, fs=8.6, color=c, weight="bold")
+        label(ax, np.sqrt(x0 * x1), y0 * 0.55, note, fs=7.0, color=MUTED)
+
+    ax.set_xlabel("单场景处理耗时（秒）")
+    ax.set_ylabel("米级几何误差")
+    clean(ax, grid=True)
     save(fig, "07", "fig07-03")
 
 
@@ -135,3 +196,5 @@ if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()

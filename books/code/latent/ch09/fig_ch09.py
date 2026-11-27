@@ -94,7 +94,105 @@ def fig03():
     save(fig, "09", "fig09-03")
 
 
+def fig04():
+    fig, ax = plt.subplots(figsize=(6.8, 2.7))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    names = ["原始像素  64×64×3", "连续潜变量  32 维",
+             "离散词元  16×9 比特"]
+    vals = [98304, 512, 144]
+    cols = [FAINT, BLUE, PURPLE]
+    ys = [2, 1, 0]
+    for y, v, c in zip(ys, vals, cols):
+        ax.barh(y, v, height=0.46, color=c, alpha=0.22, edgecolor=c, lw=1.0, zorder=3)
+        ax.text(1.9e5, y, "%d 比特" % v, fontsize=8.0, color=c, va="center", ha="left")
+
+    ax.set_xscale("log")
+    ax.set_xlim(80, 1.4e6)
+    ax.set_yticks(ys)
+    ax.set_yticklabels(names, fontsize=8.0)
+    ax.set_xlabel("一帧画面携带的比特数（对数轴）", fontsize=8.6, color=MUTED)
+    ax.set_xticks([100, 1000, 10000, 100000])
+    ax.set_xticklabels(["$10^2$", "$10^3$", "$10^4$", "$10^5$"])
+    ax.tick_params(axis="y", length=0)
+    ax.set_ylim(-0.6, 2.75)
+    ax.text(90, 2.45, "压缩比约 683 倍", fontsize=7.8, color=ACCENT, ha="left")
+    save(fig, "09", "fig09-04")
+
+
+def fig05():
+    fig, ax = canvas(7.6, 3.1)
+
+    label(ax, 0.400, 0.950, "逐帧分词　每帧一组词元", fs=8.6, color=MUTED)
+    for t in range(8):
+        x0 = 0.030 + t * 0.100
+        box(ax, x0, 0.760, 0.090, 0.105, "帧 %d" % (t + 1), fc="white", ec=FAINT, fs=6.6)
+        for k in range(5):
+            ax.add_patch(Rectangle((x0 + 0.007 + k * 0.0165, 0.686), 0.012, 0.052,
+                                   facecolor=PURPLE, edgecolor="none", alpha=0.30, zorder=3))
+    label(ax, 0.030, 0.635, "每帧 $16$ 词元　合计 $128$", fs=7.6,
+          color=PURPLE, ha="left")
+
+    ax.annotate("", xy=(0.832, 0.565), xytext=(0.030, 0.565),
+                arrowprops=dict(arrowstyle="<|-|>", color=PURPLE, lw=0.9))
+    label(ax, 0.430, 0.510, "序列长度 $128$　注意力开销按平方增长", fs=8.0, color=PURPLE)
+
+    label(ax, 0.400, 0.425, "分块压缩　每四帧一块", fs=8.6, color=MUTED)
+    for b in range(2):
+        x0 = 0.030 + b * 0.404
+        box(ax, x0, 0.245, 0.370, 0.130, "第 %d 到 %d 帧" % (4 * b + 1, 4 * b + 4),
+            fc="#F5F3FF", ec=PURPLE, fs=7.6)
+        for k in range(5):
+            ax.add_patch(Rectangle((x0 + 0.020 + k * 0.075, 0.180), 0.055, 0.048,
+                                   facecolor=BLUE, edgecolor="none", alpha=0.26, zorder=3))
+    label(ax, 0.030, 0.128, "每块 $16$ 词元　合计 $32$", fs=7.6,
+          color=BLUE, ha="left")
+    ax.annotate("", xy=(0.832, 0.075), xytext=(0.030, 0.075),
+                arrowprops=dict(arrowstyle="<|-|>", color=BLUE, lw=0.9))
+    label(ax, 0.380, 0.030, "序列长度 $32$　同样的时间跨度", fs=8.0, color=BLUE)
+
+    label(ax, 0.880, 0.800, "时间分辨率", fs=7.2, color=MUTED, ha="left")
+    label(ax, 0.880, 0.760, "细到帧", fs=7.6, color=PURPLE, ha="left")
+    label(ax, 0.880, 0.310, "时间分辨率", fs=7.2, color=MUTED, ha="left")
+    label(ax, 0.880, 0.270, "粗到四帧", fs=7.6, color=BLUE, ha="left")
+    frame_note(ax, "示意", y=0.005)
+    save(fig, "09", "fig09-05")
+
+
+def fig06():
+    fig, ax = plt.subplots(figsize=(6.2, 3.1))
+    clean(ax, grid=True, spines=("left", "bottom"))
+
+    pts = [(16.0, 1.0, "离散词元", PURPLE), (1.0, 14.0, "扩散", ACCENT),
+           (1.0, 1.0, "连续回归", BLUE)]
+    xs = np.linspace(0.5, 22, 200)
+    for cst in (16.0, 48.0):
+        ax.plot(xs, cst / xs, color=FAINT, lw=0.9, ls=(0, (4, 3)), zorder=2)
+    ax.annotate("等成本线", xy=(4.9, 9.8), xytext=(6.4, 13.0),
+                fontsize=7.4, color=FAINT,
+                arrowprops=dict(arrowstyle="-|>", color=FAINT, lw=0.8, shrinkA=3, shrinkB=4))
+
+    for x, y, nm, c in pts:
+        ax.scatter([x], [y], s=70, color=c, edgecolor="white", lw=1.2, zorder=5)
+        if nm == "扩散":
+            ax.text(x + 1.2, y, nm, fontsize=8.2, color=c, ha="left", va="center")
+        else:
+            ax.text(x, y * 1.55, nm, fontsize=8.2, color=c, ha="center")
+
+    ax.set_xlabel("每帧前向次数　→", fontsize=8.6, color=MUTED)
+    ax.set_ylabel("单次前向的相对成本　→", fontsize=8.6, color=MUTED)
+    ax.set_xlim(0, 20)
+    ax.set_ylim(0, 17)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    ax.text(2.4, 0.9, "一次就出一帧", fontsize=7.2, color=FAINT, ha="left")
+    save(fig, "09", "fig09-06")
+
+
 if __name__ == "__main__":
     fig01()
     fig02()
     fig03()
+    fig04()
+    fig05()
+    fig06()
